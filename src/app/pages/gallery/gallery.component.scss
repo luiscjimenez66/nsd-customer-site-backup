@@ -1,0 +1,161 @@
+.item-template-text {
+    background-color: #ffffff;
+}
+
+button {
+  margin-right: 1em;
+}
+  
+.content-projected-text {
+  background-color: rgba(0, 0, 0, 0.6)
+}
+/*new*/
+.inline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+
+    li {
+        flex: 1 1 calc(33.33% - 10px); // Cada elemento ocupa un tercio del ancho con espacio entre ellos
+        display: flex;
+        align-items: center;
+
+        i {
+            margin-right: 5px; // Espacio entre el �cono y el texto
+            color: var(--theme-default);// Cambia el color del �cono
+        }
+    }
+}
+.property-details {
+    padding: 15px !important;
+    padding-bottom: 5px !important;
+
+    ul {
+        li {
+            &:first-child {
+                padding-left: 15px;
+                border-left: 1px solid rgba(0, 0, 0, 0.2);
+            }
+        }
+    }
+}
+
+/* GALLERY */
+.grid-item {
+    .grid-box {
+        height: 187px; // Fixed height for all gallery items
+        overflow: hidden;
+
+        .overlay {
+            height: 100%;
+
+            .portfolio-image {
+                height: 100%;
+            }
+        }
+    }
+
+    img.bg-size {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // Maintains aspect ratio while filling the container
+        display: block;
+    }
+}
+
+.loading-indicator {
+    text-align: center;
+    padding: 20px;
+    color: var(--theme-default);
+    font-weight: 500;
+}
+
+.lightbox-content {
+    position: absolute; /* Para asegurarse de que flote sobre la imagen */
+    bottom: 20px; /* Ajusta segun la posicion deseada */
+    left: 20px;
+    z-index: 10; /* Asegura que esta encima de otros elementos */
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro para contraste */
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.image-title {
+    font-size: 17px;
+    margin-bottom: 5px;
+    color: white;
+    font-weight: bold;
+
+    // &:hover {
+    //     color: var(--theme-default);
+    //     text-decoration:none;
+    //     transition: color 0.3s ease-in-out; 
+    // }
+}
+
+
+.image-description {
+    font-size: 14px;
+    color: white;
+    margin-bottom: 0px;
+}
+
+/* ZOOM */
+.zoom-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); // Fondo oscuro
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    overflow: hidden; // Evita scroll en la pantalla
+}
+
+.zoom-image {
+    width: 100%; // Ocupa todo el ancho disponible inicialmente
+    height: auto;
+    max-height: 100%; // Se mantiene dentro del contenedor
+    object-fit: contain;
+    transition: transform 0.3s ease-in-out; // Transici�n suave
+    transform: scale(1); // Sin zoom por defecto
+}
+
+.zoom-container.zoomed .zoom-image {
+    transform: scale(2); // Aplica zoom al hacer click
+}
+
+.close-zoom {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: transparent; // Sin fondo
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.6); // Color blanco opaco inicialmente
+    transition: color 0.3s ease-in-out, transform 0.2s ease-in-out;
+
+    &:hover {
+        color: rgba(255, 255, 255, 1); // Color blanco brillante en hover
+        transform: scale(1.1); // Aumenta ligeramente el tama�o al hacer hover
+    }
+
+    &:active {
+        transform: scale(0.95); // Efecto de clic, ligeramente m�s peque�o
+    }
+}
+
+.zoom-button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease;
+}

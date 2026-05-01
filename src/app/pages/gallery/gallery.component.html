@@ -1,0 +1,63 @@
+<app-breadcrumb 
+    [title]="title"
+    [child]="child"
+    [parent]="parent" 
+    *ngIf="isPageLoad"
+    [bgImage]="bgImage" 
+    [routerLink]="routerLink">
+</app-breadcrumb>
+
+<section class="portfolio-section portfolio-grid" *ngIf="isPageLoad">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-12">
+                <!--componente de filtrado por tab-->
+                <!-- <app-filter-panel-tab></app-filter-panel-tab> -->
+
+                <!--componente de panel de selector de filtros-->
+                <app-filter-panel-selector [buttonClass]="'color-2 btn-pill'" (searchButton)="filterSearchButton($event)"></app-filter-panel-selector>
+
+
+                <div
+                    gallerize
+                    infiniteScroll
+                    (scrolled)="onScroll()"
+                    [infiniteScrollDistance]="1.5"
+                    [infiniteScrollThrottle]="150"
+                    [infiniteScrollDisabled]="infiniteScrollDisabled"
+                    class="column-sm row grid ratio2_3 zoom-gallery-multiple">
+
+                    <div
+                        class="col-lg-3 col-sm-6 sale grid-item"
+                        *ngFor="let picture of visiblePictures$ | async; trackBy: trackByPictureId">
+
+                        <div class="grid-box">
+                            <div class="overlay">
+                                <div class="portfolio-image">
+                                    <img
+                                        [src]="picture.url"
+                                        [alt]="picture.projectNumber"
+                                        class="bg-size"
+                                        style="cursor: pointer; pointer-events: auto;"
+                                        (click)="openLightbox(picture.globalIndex)"
+                                        loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="loading-indicator" *ngIf="isLoading">
+                        Loading more images...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

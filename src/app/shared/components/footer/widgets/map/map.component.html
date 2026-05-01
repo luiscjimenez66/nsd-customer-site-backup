@@ -1,0 +1,13 @@
+<div class="footer-links">
+  <h5 class="footer-title" [ngClass]="{ 'active' : isMapData }" (click)="openMap()">
+    Our Location
+    <span class="according-menu">
+      <i class="fas fa-chevron-down"></i>
+    </span>
+  </h5>
+  <div class="footer-content" [ngClass]="{ 'd-block' : isMapData , 'd-none d-md-block' : !isMapData}">
+    <div class="footer-map">
+      <div id="map" style="height: 250px; width: 100%;"></div>
+    </div>
+  </div>
+</div>

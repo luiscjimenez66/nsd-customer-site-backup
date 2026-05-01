@@ -1,0 +1,65 @@
+<app-breadcrumb 
+    [title]="title"
+    [child]="child"
+    [parent]="parent" 
+    [bgImage]="bgImage" 
+    [routerLink]="routerLink">
+</app-breadcrumb>
+
+<section class="ratio_40 secction_blog" *ngIf="article">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="blog-single-detail theme-card">
+
+                    <div class="header-overlay">
+                        <div class="header-content">
+                            <h1 class="header-content-title">{{ article.title }}</h1>
+                            <div class="col-md-12 blog-title">
+                                <ul class="post-detail mt-0">
+                                    <li><i class="fa fa-heart me-2"></i>{{ article.createdAt | localDateFormatter : timezoneId }}</li>
+                                    <li><i class="fa fa-comments me-2"></i>Posted By: {{ article.userCreated.person?.fullName }}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalles del blog -->
+                    <div class="mt-5">
+                        <div class="details-property text-justify">
+
+                            <div class="row">
+
+                                <div class="col-md-8 offset-md-2">
+                                    <div class="property-slider">
+                                        <owl-carousel-o [options]="Options">
+                                            <ng-template carouselSlide *ngFor="let picture of article.pictures">
+                                                <div>
+                                                    <a href="javascript:void(0)" class="bg-size" [style.background-image]="'url('+ picture.url +')'">
+                                                        <img [src]="picture.url" class="bg-img" alt="property-image" style="display: none;">
+                                                    </a>
+                                                </div>
+                                            </ng-template>
+                                        </owl-carousel-o>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12" style="margin-top: 20px;">
+                                    <p><span [innerHTML]="article.content"></span></p>
+                                </div>
+
+                                <div class="col-md-12 blog-title">
+                                    <ul class="post-detail">
+                                        <li><i class="fa fa-calendar me-2"></i>{{ article.createdAt | localDateFormatter : timezoneId }}</li>
+                                        <li><i class="fa fa-user me-2"></i>Posted By: {{ article.userCreated.person?.fullName }}</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

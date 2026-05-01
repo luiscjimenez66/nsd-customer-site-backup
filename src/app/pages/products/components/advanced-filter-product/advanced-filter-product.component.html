@@ -1,0 +1,54 @@
+
+<div class="left-sidebar" [ngStyle]="{ 'left': _filterBoxService.isOpenLeftFilter ? '-1px' : '-365px'}">
+    <div class="filter-cards">
+        <div class="advance-card">
+            <div class="back-btn d-lg-none d-block" (click)="closeFilter()">
+                Back
+            </div>
+            <h5 class="mb-0 advance-title">Advance search Product</h5>
+        </div>
+        <div class="advance-card">
+            <h6>filter</h6>
+            <div class="row gx-3">
+
+                <form [formGroup]="formFilter">
+                    
+                    <div [ngClass]="style === 'horizontal' ? 'col-lg-4' : 'col-lg-12'">
+                        <div class="form-group">
+                            <label>{{ subCategoryTitle }}</label>
+                            <select #subCategory
+                                    class="form-control"
+                                    formControlName="subCategoryId"
+                                    (change)="onChangeComposition(subCategory.value)">
+                                <option value="">Select {{ subCategoryTitle }}</option>
+                                <option *ngFor="let item of selectSubCategories" [value]="item.id">{{ item.title }}</option>
+                            </select>
+                        </div>
+
+                        <div [ngClass]="style === 'horizontal' ? 'col-lg-4' : 'col-lg-12'">
+                            <div class="form-group">
+                                <label>{{ productTitle }}</label>
+                                <select 
+                                        class="form-control" 
+                                        formControlName="productId">
+                                    <option value="">Select {{ productTitle }}</option>
+                                    <option *ngFor="let item of selectProducts" [value]="item.id">{{ item.title }}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div [ngClass]="style === 'horizontal' ? 'col-12 text-end' : 'col-lg-12'">
+                        <button type="submit"
+                                class="btn btn-gradient"
+                                (click)="onSubmitFilter()"
+                                [ngClass]="'color-2 btn-block btn-pill'">
+                            Search
+                        </button>
+                    </div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</div>

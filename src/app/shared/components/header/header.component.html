@@ -1,0 +1,76 @@
+<div class="top-bar top-bar-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="top-content top-nav pb-0 pt-0">
+                    
+                    <div class="brand-logo">
+                        <div class="contact-number" *ngIf="branchOfficePhoneNumber">
+                            <i class="fas fa-phone-alt mr-1"></i>
+                            <a class="font-roboto" href="{{ 'tel:' + branchOfficePhoneNumber }}">{{ branchOfficePhoneNumber | mask: '(000) 000-0000' }}</a>
+                        </div>
+                    </div>
+                   
+                    <ul class="header-right">
+                        <li class="right-menu color-3">
+                            <ul class="nav-menu">
+
+                                <li class="dropdown language" *ngIf="facebookLink">
+                                    <a rel="noopener noreferrer nofollow" [href]="facebookLink" target="_blank" aria-label="Facebook social link">
+                                        <app-feather-icons [icon]="'facebook'"></app-feather-icons>
+                                    </a>
+                                </li>
+
+                                <li class="dropdown" *ngIf="instagramLink">                                    
+                                    <a rel="noopener noreferrer nofollow" [href]="instagramLink" target="_blank" aria-label="Instagram social link">
+                                        <app-feather-icons [icon]="'instagram'"></app-feather-icons>
+                                    </a>
+                                </li>
+
+                                <li class="dropdown currency" *ngIf="youtubeLink">
+                                    <a rel="noopener noreferrer nofollow" [href]="youtubeLink" target="_blank" aria-label="YouTube social link">
+                                        <app-feather-icons [icon]="'youtube'"></app-feather-icons>
+                                    </a>
+                                </li>
+                             
+                            </ul>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header class="header-4 fixed-header" [ngClass]="{ 'fixed' : headerFixed }">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="menu">
+                    <div class="brand-logo" style="padding-top: 5px; padding-bottom: 5px;">
+                        <a href="javascript:void(0)" [routerLink]="['']">
+                            <img [src]="headerLogo" alt="logo" class="img-fluid for-light" [ngStyle]="{'width': headerLogoSize + 'px'}" />
+                        </a>
+                    </div>
+                    <app-menu [icon]="true"></app-menu>
+                    <ul class="header-right">
+                        <!-- <li>
+                            <app-search></app-search>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)" [routerLink]="['']">
+                                <app-feather-icons [icon]="'home'"></app-feather-icons>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0)">
+                                <app-feather-icons [icon]="'user'"></app-feather-icons>
+                            </a>
+                        </li> -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,15 @@
+<div class="modal-body video-modal">
+  <div class="modal-toggle-wrapper">
+
+    <iframe 
+      allowfullscreen
+      frameborder="0"
+      [src]="videoUrl | safeUrl" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+
+    <button class="btn-close btn btn-secondary" type="button" (click)="close()">
+      <span aria-hidden="true">×</span>
+    </button>
+
+  </div>
+</div>

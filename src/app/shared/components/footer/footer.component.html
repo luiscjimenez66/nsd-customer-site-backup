@@ -1,0 +1,77 @@
+<footer>
+    <div class="footer footer-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3">
+                    <app-contact-two></app-contact-two>
+                </div>
+                <div class="col-xl-9">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-3">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12">
+                                    <app-useful-links></app-useful-links>
+                                </div>
+                                <div class="col-lg-12 col-md-12">
+                                    <div class="footer-left-space">
+                                        <app-features class="footer-left-space"></app-features>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-9 col-md-9">
+                            <app-map></app-map>
+                        </div>
+                        <div class="col-lg-12 col-md-12" *ngIf="shouldShowBusinessHours">
+                            <div class="bottom-blog py-0">
+                                <!-- Icono + t�tulo (opcional) -->
+                                <div class="d-flex align-items-start gap-3 pt-0">
+                                    <span class="d-inline-flex align-items-center justify-content-center border rounded-3 p-2">
+                                        <i class="fas fa-business-time fs-3 text-white"></i>
+                                    </span>
+
+                                    <div class="flex-grow-1">
+                                        <h6 class="text-uppercase mb-2 text-white">Business Hours</h6>
+
+                                        <!-- Grupos est�ticos en l�nea -->
+                                        <div class="d-flex align-items-center flex-wrap gap-3">
+                                            <ng-container *ngFor="let data of shiftBlocks; let last = last">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="text-nowrap text-white">
+                                                        {{ getDayRangeLabel(data.dayRange.min, data.dayRange.max) }} :
+                                                    </span>
+                                                    <strong class="text-nowrap text-white">
+                                                        {{ data.startTime | localDateFormatter : timezoneId : 'hh:mm a' }} - {{ data.endTime | localDateFormatter : timezoneId : 'hh:mm a' }}
+                                                    </strong>
+                                                </div>
+
+                                                <span *ngIf="!last"
+                                                    class="flex-fill border-top mx-2 opacity-50 d-none d-md-inline"
+                                                    style="border-top-style:dashed;">
+                                                </span>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="sub-footer footer-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <app-copy-right-two></app-copy-right-two>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>

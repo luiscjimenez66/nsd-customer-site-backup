@@ -1,0 +1,28 @@
+
+<div class="left-sidebar" [ngStyle]="{ 'left': _filterBoxService.isOpenLeftFilter ? '-1px' : '-365px'}">
+    <div class="filter-cards">
+        <div class="advance-card">
+            <div class="back-btn d-lg-none d-block" (click)="closeFilter()">
+                Back
+            </div>
+            <h5 class="mb-0 advance-title">Advance search Edge</h5>
+        </div>
+        <div class="advance-card">
+            <h6>filter</h6>
+            <div class="row gx-3">
+
+                <form [formGroup]="formFilter">
+
+                    <!--EDGE: Mostrar solo campo de busqueda -->
+                    <div [ngClass]="style === 'horizontal' ? 'col-lg-4' : 'col-lg-12'">
+                        <div class="form-group">
+                            <label>Edge name</label>
+                            <input type="text" class="form-control" formControlName="searchEdge" (keyup)="onSearchEdge()" placeholder="Search by name" />
+                        </div>
+                    </div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</div>

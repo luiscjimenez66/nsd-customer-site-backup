@@ -1,0 +1,73 @@
+{
+  "name": "nsd-customer-site-backeup",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "dev:ssr": "ng serve --ssr",
+    "build:ssr": "ng build --configuration=production",
+    "build:ssr:nsd": "ng build --configuration=production",
+    "build:ssr:usa": "ng build --configuration=production-usa",
+    "serve:ssr": "npm run serve:ssr:nsd-customer-site-backeup",
+    "serve:ssr:nsd-customer-site-backeup": "node dist/nsd-customer-site-backeup/server/server.mjs"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "dependencies": {
+    "@angular/animations": "^21.0.5",
+    "@angular/common": "^21.0.5",
+    "@angular/compiler": "^21.0.5",
+    "@angular/core": "^21.0.5",
+    "@angular/forms": "^21.0.5",
+    "@angular/platform-browser": "^21.0.5",
+    "@angular/platform-server": "^21.0.5",
+    "@angular/router": "^21.0.5",
+    "@angular/ssr": "^21.0.3",
+    "@ng-bootstrap/ng-bootstrap": "^20.0.0",
+    "@ng-select/ng-select": "^21.1.3",
+    "@ngx-translate/core": "^17.0.0",
+    "@ngx-translate/http-loader": "^17.0.0",
+    "@ngxs/store": "^21.0.0",
+    "bootstrap": "^5.3.8",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "express": "^5.1.0",
+    "feather-icons": "^4.29.2",
+    "leaflet": "^1.9.4",
+    "mapbox-gl": "^3.16.0",
+    "ng-gallery": "^12.0.0",
+    "ngx-captcha": "^14.0.0",
+    "ngx-infinite-scroll": "^21.0.0",
+    "ngx-mask": "^20.0.3",
+    "ngx-owl-carousel-o": "^21.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^21.0.3",
+    "@angular/build": "^21.0.3",
+    "@angular/cli": "^21.0.3",
+    "@angular/compiler-cli": "^21.0.5",
+    "@types/express": "^5.0.1",
+    "@types/feather-icons": "^4.29.4",
+    "@types/node": "^20.17.19",
+    "jsdom": "^27.1.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

@@ -1,0 +1,23 @@
+<section class="video-section banner-section parallax-image" [ngStyle]="{'background-image': 'url(' + videoImage + ')'}">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-5 col-lg-8">
+                <div class="video-details">
+                    <span class="label label-light label-flat color-4">#Discover the NSD difference today!</span>
+                    <h2>Bring Vision to Life: Quartz, Granite, Marble.</h2>
+                    <p class="font-roboto">Our skilled team creates superior projects. Visit us to witness firsthand.</p>
+                </div>
+            </div>
+            <div class="col-xl-6 col-lg-4" *ngIf="videoUrl">
+                <div class="play-icon">
+                    <div class="icon-video">
+                        <span class="heart-animation"></span>
+                        <a href="javascript:void(0)" (click)="openModal()">
+                            <i class="fas fa-play"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

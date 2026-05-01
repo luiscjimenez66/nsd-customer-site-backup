@@ -1,0 +1,152 @@
+<nav>
+    <div class="main-navbar">
+        <div id="mainnav">
+            <div class="toggle-nav" (click)="openSideMenu()">
+                <i class="fa fa-bars sidebar-bar"></i>
+            </div>
+            <ul class="nav-menu" [ngClass]="{ 'open' : isOpenMenu }">
+                <li class="back-btn">
+                    <div class="mobile-back text-end" (click)="closeSideMenu()">
+                        <span>Back</span>
+                        <i aria-hidden="true" class="fa fa-angle-right ps-2"></i>
+                    </div>
+                </li>
+
+                <ng-container *ngFor="let menuItem of menuItems">
+                    
+                    @if(!menuItem.megaMenu) {
+
+                        <li>
+                            @if(menuItem.title){
+                                @if(!menuItem.children){
+                                    <a href="javascript:void(0)" class="nav-link menu-title no-after" [routerLink]="menuItem.path">
+                                        <app-feather-icons *ngIf="icon" [icon]="menuItem.icon"></app-feather-icons>
+
+                                        {{ menuItem.title }}
+                                    </a>
+                                }@else {
+                                    <a href="javascript:void(0)" class="nav-link menu-title" [ngClass]="menuItem.active && isOpenMenu ? 'active' : ''" (click)="openMenu(menuItem)">
+
+                                        <app-feather-icons *ngIf="icon" [icon]="menuItem.icon"></app-feather-icons>
+
+                                        <app-feather-icons *ngIf="!menuItem.active && isOpenMenu" [icon]="'plus'" [class]="'according-menu'"></app-feather-icons>
+
+                                        <app-feather-icons *ngIf="menuItem.active && isOpenMenu" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
+
+                                        {{ menuItem.title }}
+                                    </a>
+                                    <ul class="nav-submenu menu-content" [ngClass]="{ 'd-block' : menuItem.active == true && isOpenMenu , 'd-none d-md-block' : menuItem.active == false && !isOpenMenu}">
+                                        <div *ngTemplateOutlet="recursiveMenu; context: { $implicit: menuItem.children }"></div>
+                                        <ng-template #recursiveMenu let-menuItem>
+                                            <li *ngFor="let item of menuItem">
+                                                <a [routerLink]="item.path" [class.menu-title-level1]="item.children && item.level == 2" [ngClass]="{ 'submenu-title' : item.children && item.level == 3, 'active' : item.active && isOpenMenu}" (click)="openMenu(item)">
+
+                                                    <app-feather-icons *ngIf="!item.active && isOpenMenu && item.children" [icon]="'plus'" [class]="'according-menu'"></app-feather-icons>
+
+                                                    <app-feather-icons *ngIf="item.active && isOpenMenu && item.children" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
+
+                                                    {{ item.title }}
+
+                                                    <span *ngIf="item.badge" class="label">{{ item.badgeText }}</span>
+
+                                                    <span *ngIf="item.badgeIcon" class="icon-trend label"><i class="fas fa-bolt"></i></span>
+                                                </a>
+                                                <ul [class.nav-sub-childmenu]="item.children" [ngClass]="{ 'submenu-content level2' : item.level == 3, 'level1': item.level == 2, 'd-block' : item.active == true && isOpenMenu}">
+                                                    <div *ngTemplateOutlet="recursiveMenu; context: { $implicit: item.children }"></div>
+                                                </ul>
+                                            </li>
+                                        </ng-template>
+                                    </ul>
+                                }
+                            }
+                        </li>
+
+                    }@else {
+
+                        <li class="mega-menu">
+
+                            <a href="javascript:void(0)" class="nav-link menu-title" [ngClass]="menuItem.active && isOpenMenu ? 'active' : ''" (click)="openMenu(menuItem)">
+
+                                <app-feather-icons *ngIf="icon" [icon]="menuItem.icon"></app-feather-icons>
+
+                                <app-feather-icons *ngIf="!menuItem.active && isOpenMenu" [icon]="'plus'" [class]="'according-menu'"></app-feather-icons>
+
+                                <app-feather-icons *ngIf="menuItem.active && isOpenMenu" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
+
+                                {{ menuItem.title }}
+                            </a>
+
+                            <div class="mega-menu-container menu-content" [ngClass]="{ 'd-block' : menuItem.active == true && isOpenMenu , 'd-none d-md-block' : menuItem.active == false && !isOpenMenu}">
+                                <div class="container">
+                                    <div class="row">
+                                        <div *ngTemplateOutlet="recursiveMenu1; context: { $implicit: menuItem.children }"></div>
+                                        <ng-template #recursiveMenu1 let-menuItem>
+                                            <div *ngFor="let item of menuItem" class="col mega-box">
+                                                @if(!item.section){
+                                                    <div class="link-section">
+                                                        <div class="submenu-title">
+                                                            <h5 [ngClass]="item.active && isOpenMenu ? 'active' : ''" (click)="openMenu(item)">{{ item.title }}</h5>
+
+                                                            <app-feather-icons *ngIf="!item.active && isOpenMenu" [icon]="'plus'" [class]="'according-menu'"></app-feather-icons>
+
+                                                            <app-feather-icons *ngIf="item.active && isOpenMenu" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
+                                                        </div>
+                                                        <div class="submenu-content opensubmegamenu" [ngClass]="{ 'd-block' : item.active == true && isOpenMenu , 'd-none d-md-block' : item.active == false && !isOpenMenu}">
+                                                            <ul class="list">
+                                                                <li *ngFor="let data of item.children">
+                                                                    <a [routerLink]="data.path">
+                                                                        {{ data.title }}
+
+                                                                        <span *ngIf="data.badge" class="label">{{ data.badgeText }}</span>
+
+                                                                        <span *ngIf="data.badgeIcon" class="icon-trend label"><i class="fas fa-bolt"></i></span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                }@else {
+                                                    <div class="link-section" *ngFor="let child of item.section">
+                                                        <div class="submenu-title">
+                                                            <h5 [ngClass]="child.active && isOpenMenu ? 'active' : ''" (click)="openMenu(child)">{{ child.title }}</h5>
+                                                            <app-feather-icons *ngIf="!child.active && isOpenMenu" [icon]="'plus'" [class]="'according-menu'"></app-feather-icons>
+                                                            <app-feather-icons *ngIf="child.active && isOpenMenu" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
+                                                        </div>
+                                                        <div class="submenu-content opensubmegamenu" [ngClass]="{ 'd-block' : child.active == true && isOpenMenu , 'd-none d-md-block' : child.active == false && !isOpenMenu}">
+                                                            <ul class="list">
+                                                                <li *ngFor="let data of child.children">
+                                                                    <a *ngIf="data.type != 'extTabLink'" [routerLink]="data.path">
+                                                                        {{ data.title | titlecase }}
+
+                                                                        <span *ngIf="data.badge" class="label">{{ data.badgeText }}</span>
+
+                                                                        <span *ngIf="data.badgeIcon" class="icon-trend label"><i class="fas fa-bolt"></i></span>
+                                                                    </a>
+                                                                    <a *ngIf="data.type == 'extTabLink'" href="{{ data.path }}" target="_blank"> {{ data.title | titlecase }} </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </li>
+                    }
+                </ng-container>
+                
+            </ul>
+
+            <div class="brand-logo" *ngIf="menuRight">
+                <a href="javascript:void(0)" [routerLink]="['']">
+                    <img src="assets/images/logo/4.png" alt="logo" class="img-fluid for-light">
+                    <img src="assets/images/logo/9.png" alt="logo" class="img-fluid for-dark">
+                </a>
+            </div>
+            
+        </div>
+    </div>
+</nav>

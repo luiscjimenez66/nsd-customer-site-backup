@@ -1,0 +1,8 @@
+.bottom-Clear {
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    transition: 0.5s;
+}
+.bottom-Clear:hover {
+    border-color: var(--theme-default3);
+    color: var(--theme-default3);
+}

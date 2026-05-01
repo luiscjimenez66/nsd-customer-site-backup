@@ -1,0 +1,20 @@
+<ng-container *ngIf="type == 'simple'">
+  <div *ngIf="svgIcon" [class]="titleClass">
+      <svg class="title-svg" [ngClass]="{ 'color-7' : svgClass }">
+          <use
+              xlink:href="assets/svg/icons.svg#title-line"></use>
+      </svg>
+      <h2>{{ tag }} <span>{{ heading }}</span></h2>
+      <p class="font-roboto">{{ desc }}</p>
+  </div>
+  <div *ngIf="!svgIcon" [class]="titleClass" [ngClass]="{ 'text-white' : textWhite == true , 'color-6' : textWhite == false}" >
+      <span class="label label-gradient" [ngClass]="tagClass">{{ tag }}</span>
+      <h2>{{ heading }}</h2>
+      <hr />
+  </div>
+</ng-container>
+
+<div *ngIf="type == 'basic'" [class]="titleClass" [ngClass]="{ 'text-white' : textWhite == true }">
+  <h2>{{ heading }}</h2>
+  <p [ngClass]="descClass">{{ desc }} </p>
+</div>

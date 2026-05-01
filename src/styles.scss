@@ -1,0 +1,29 @@
+@import "./assets/scss/app.scss";
+
+/*new*/
+.ng-select .ng-select-container {
+    border: 1px solid #eee;
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected, .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+    background-color: rgb(252 141 64 / 9%) !important;
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+    background-color: rgb(244 104 42 / 22%) !important;
+}
+.ng-select div, .ng-select input, .ng-select span {
+    font-size: 14px !important;
+    font-family: Rubik, sans-serif !important;
+    color: #878787 !important;
+}
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+    border-color: #f97e37;
+    box-shadow: 0 0 0 0.2rem rgba(252, 141, 64, 0.09);
+}
+.ng-select.ng-select-opened > .ng-select-container {
+    background: #fff;
+    border-color: #eee;
+}
+.p-9 {
+    padding-left: 9px !important;
+    padding-right: 9px !important;
+}

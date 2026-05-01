@@ -1,0 +1,54 @@
+<section class="ratio2_1 simple-blog">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+
+                <app-title [titleClass]="'title-2'" [heading]="'TIPS & ARTICLES'" [type]="'basic'"></app-title>
+                
+                <div class="blog-2" *ngIf="articles">
+                    <owl-carousel-o [options]="Options">
+
+                        <ng-template carouselSlide *ngFor="let article of articles">
+                            <div style="margin: 0 10px;">
+                                <div class="blog-wrap wow fadeInUp" [ngClass]="tagClass">
+
+                                    <div class="blog-image">
+                                        <div class="bg-size" [style.background-image]="'url('+ getImageUrl(article) +')'">
+                                            <img [src]="getImageUrl(article)" class="img-fluid bg-img" alt="property-image" style="display: none;">
+                                        </div>
+                                        <div class="blog-label">
+                                            <div>
+                                                <h3>{{ article.createdAt | localDateFormatter : timezoneId : 'dd'}}</h3>
+                                                <span>{{ article.createdAt | localDateFormatter : timezoneId : 'MMM'}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-details">
+
+                                        <div style="height: 85px;">
+                                            <h3>
+                                                <!-- <a href="javascript:void(0)" [routerLink]="['/blog-detail', article.externalWebsiteArticleId]" *ngIf="article.title.length > 30" [title]="article.title">{{ article.title | slice:0:33 }}...</a> -->
+                                                <a href="javascript:void(0)" [routerLink]="['/blog-detail', article.externalWebsiteArticleId]">{{ article.title }}</a>
+                                            </h3>
+                                        </div>
+                                        
+                                        <div style="height: 150px;">
+                                            <p class="font-roboto" style="text-align: justify;">{{ getContent(article.content) }}</p>
+                                        </div>
+
+                                        <button type="button" class="btn btn-gradient color-4 color-7" [routerLink]="['/blog-detail', article.externalWebsiteArticleId]">read more</button>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </ng-template>
+
+                    </owl-carousel-o>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>

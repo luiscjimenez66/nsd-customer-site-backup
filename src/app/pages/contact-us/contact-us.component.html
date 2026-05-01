@@ -1,0 +1,32 @@
+<app-breadcrumb 
+    [title]="title"
+    [child]="child"
+    [parent]="parent" 
+    [bgImage]="bgImage"
+    [routerLink]="routerLink">
+</app-breadcrumb>
+
+<section class="small-section get-in-touch">
+   <div class="container">
+      <div class="row">
+         <div class="col-lg-6 contact-img">
+            <div id="map-contact" style="height: 500px; width: 100%;"></div>
+         </div>
+         <div class="col-lg-6">
+            <div class="log-in">
+               <app-contact-us-form></app-contact-us-form>
+            </div>
+         </div>
+      </div>
+   </div>
+</section>
+
+<section class="small-section contact_section pt-0 contact_bottom">
+  <div class="container">
+    <div class="row">
+        <div class="col-lg-4 col-sm-6" *ngFor="let data of contactDetailsData">
+            <app-contact-details [contactDetailsData]="data"></app-contact-details>
+        </div>
+    </div>
+  </div>
+</section>

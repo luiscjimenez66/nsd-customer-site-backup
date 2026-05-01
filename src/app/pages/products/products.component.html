@@ -1,0 +1,44 @@
+<app-breadcrumb 
+    [title]="title"
+    [child]="child"
+    [parent]="parent"
+    *ngIf="isPageLoad"
+    [bgImage]="bgImage" 
+    [routerLink]="routerLink">
+</app-breadcrumb>
+
+<section class="property-section" *ngIf="isPageLoad">
+    <div class="container">
+
+        <!--identifica si el panel de filtro va a la derecha o izquierda, se puede adaptar a selecion del usuario-->
+        <div class="row ratio_63" *ngIf="sidebarType == 'left'">
+
+            <div class="col-xl-3 col-lg-4">
+                <app-advanced-filter-product [categoryId]="getCategoryOther"></app-advanced-filter-product>
+            </div>
+
+            <div class="col-xl-9 col-lg-8" [ngClass]="'property-grid-2'">
+                <app-grid-filters [filter]="false" [isList]="listView" (filterValue)="sortFilter($event)" title="Products"></app-grid-filters>
+
+                <div class="property-wrapper-grid" [class.list-view]="listView">
+                    <app-grid-product-panel></app-grid-product-panel>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row ratio_63" *ngIf="sidebarType == 'right'">
+            <div class="col-xl-9 col-lg-8" [ngClass]="gridClass">
+                <app-grid-filters [filter]="false" [isList]="listView" (filterValue)="sortFilter($event)" title="Products"></app-grid-filters>
+
+                <div class="property-wrapper-grid" [class.list-view]="listView">
+                    <app-grid-product-panel></app-grid-product-panel>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4">
+                <app-advance-filters [categoryId]="getCategoryOther"></app-advance-filters>
+            </div>
+        </div>
+
+    </div>
+</section>

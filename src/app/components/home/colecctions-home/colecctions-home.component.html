@@ -1,0 +1,41 @@
+<!--seccion del titulo-->
+<section class="pt-5 pb-1">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <app-title [titleClass]="'title-2'" [heading]="'Collections'" [desc]="desc" [type]="'basic'"></app-title>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-section bg-comman-2 slick-between pb-0">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col">
+                <app-title [titleClass]="'title-2'" [heading]="''" [desc]="''" [textWhite]="true" [type]="'basic'"></app-title>
+                <div class="feature-2 dot-gradient" style="padding-bottom: 8px;">
+                    <owl-carousel-o *ngIf="subCategories" [options]="Options">
+                        <ng-template carouselSlide *ngFor="let item of subCategories">
+                            <div style="margin: 0 25px;">
+                                <div class="feature-box">
+                                    <div class="image-container">
+                                        <img *ngIf="item.subCategoryImg" [src]="item.subCategoryImg" class="img-fluid" alt="property-image">
+                                        <img *ngIf="!item.subCategoryImg" src="assets/images/feature/4.jpg" class="img-fluid" alt="property-image">
+                                    </div>
+                                    
+                                    <div class="feature-bottom">
+                                        <div>
+                                            <h3><a style="cursor: pointer;" (click)="openCollectionPage(item.subCategoryId)">{{ item.subCategoryName }}</a></h3>
+                                            <span>{{ item.materialInventoryQuantity }} Products</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-template>
+                    </owl-carousel-o>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

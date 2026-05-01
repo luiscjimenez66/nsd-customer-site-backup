@@ -1,0 +1,58 @@
+<div infiniteScroll
+     (scrolled)="onScroll()"
+     [infiniteScrollDistance]="2"
+     [class.list-view]="listView"
+     [infiniteScrollThrottle]="300"
+     [infiniteScrollDisabled]="infiniteScrollDisabled"
+     class="property-2 row column-sm zoom-gallery property-label property-grid">
+
+    <div *ngFor="let data of edges$ | async" [class.col-md-6]="col_md_6" [class.col-lg-6]="col_lg_6" [class.col-lg-4]="col_lg_4" [class.col-xl-4]="col_xl_4" [class.col-xxl-3]="col_xxl_3" [class.col-xl-12]="col_xl_12" [class.col-xl-6]="col_xl_6">
+        <div class="property-box">
+
+            <div class="property-image">
+
+                <div class="property-slider" [class]="tagClass">
+                    <a class="bg-size"
+                       href="javascript:void(0)"
+                       *ngIf="data.repositoryFiles && data.repositoryFiles.length > 0"
+                       style="background-size:contain; background-repeat:no-repeat; background-position:center;"
+                       [style.background-image]="'url('+data.repositoryFiles[0].url+')'">
+
+                        <img [src]="data.repositoryFiles[0].url" class="bg-img" alt="property-image" style="display: none;" />
+                    </a>
+                    <a class="bg-size"
+                       href="javascript:void(0)"
+                       *ngIf="!(data.repositoryFiles && data.repositoryFiles.length > 0)"
+                       style="background-image: url('assets/images/agency/1.png');
+                       background-size: contain; background-repeat: no-repeat; background-position: center;">
+                        <img src="assets/images/agency/1.png" class="bg-img" alt="property-image" style="display: none;" />
+                    </a>
+                </div>
+
+                <div class="seen-data" *ngIf="data.repositoryFiles && data.repositoryFiles.length > 0">
+                    <a href="javascript:void(0)" (click)="openLightboxForAllImages(data.repositoryFiles)">
+                        <app-feather-icons [icon]="'camera'"></app-feather-icons>
+                        <span>{{ data.amountPictures }}</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="property-details">
+                <span class="font-roboto d-flex justify-content-between align-items-center">
+                    Edge <button class="btn btn-gradient color-2 btn-block btn-pill p-9" (click)="onEventClickGallery(data.edgeId)"><app-feather-icons [icon]="'camera'"></app-feather-icons> </button>
+                  
+                </span>
+                <a href="javascript:void(0)">
+                    <h3>
+                        {{ data.edgeName }}
+                    </h3>
+                </a>
+
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
