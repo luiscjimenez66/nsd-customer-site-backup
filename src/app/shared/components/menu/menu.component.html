@@ -22,7 +22,7 @@
                                     <a href="javascript:void(0)" class="nav-link menu-title no-after" [routerLink]="menuItem.path">
                                         <app-feather-icons *ngIf="icon" [icon]="menuItem.icon"></app-feather-icons>
 
-                                        {{ menuItem.title }}
+                                        {{ menuItem.title | translate }}
                                     </a>
                                 }@else {
                                     <a href="javascript:void(0)" class="nav-link menu-title" [ngClass]="menuItem.active && isOpenMenu ? 'active' : ''" (click)="openMenu(menuItem)">
@@ -33,7 +33,7 @@
 
                                         <app-feather-icons *ngIf="menuItem.active && isOpenMenu" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
 
-                                        {{ menuItem.title }}
+                                        {{ menuItem.title | translate }}
                                     </a>
                                     <ul class="nav-submenu menu-content" [ngClass]="{ 'd-block' : menuItem.active == true && isOpenMenu , 'd-none d-md-block' : menuItem.active == false && !isOpenMenu}">
                                         <div *ngTemplateOutlet="recursiveMenu; context: { $implicit: menuItem.children }"></div>
@@ -45,7 +45,7 @@
 
                                                     <app-feather-icons *ngIf="item.active && isOpenMenu && item.children" [icon]="'minus'" [class]="'according-menu'"></app-feather-icons>
 
-                                                    {{ item.title }}
+                                                    {{ item.title | translate }}
 
                                                     <span *ngIf="item.badge" class="label">{{ item.badgeText }}</span>
 

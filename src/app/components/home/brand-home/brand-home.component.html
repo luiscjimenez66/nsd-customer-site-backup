@@ -1,0 +1,19 @@
+<section class="small-section bg-light-blue arrow-gradient">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="slide-3 brand-slider">
+                    <owl-carousel-o *ngIf="brandData" [options]="Options">
+                        <ng-template carouselSlide *ngFor="let data of brandData">
+                            <div>
+                                <a href="javascript:void(0)" class="logo-box">
+                                    <img [src]="data.img" alt="brand-logo" class="img-fluid">
+                                </a>
+                            </div>
+                        </ng-template>
+                    </owl-carousel-o>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

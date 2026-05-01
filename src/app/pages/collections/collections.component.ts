@@ -3,12 +3,11 @@ import { eCategories } from '../../shared/enum/eCategories.enum';
 
 @Component({
   selector: 'app-collections',
-  standalone: false,
   templateUrl: './collections.component.html',
   styleUrl: './collections.component.scss'
 })
 export class CollectionsComponent implements OnInit {
-
+  
   routerLink = '';
   parent = 'Home';
   isPageLoad = false;
@@ -22,8 +21,13 @@ export class CollectionsComponent implements OnInit {
 
   get getCategoryStone() { return eCategories.STONE; }
 
+  constructor() {
+  }
+
   ngOnInit(): void {
-    this.isPageLoad = true;
+    setTimeout(() => {
+      this.isPageLoad = true;
+    }, 0);
   }
 
   sortFilter(value: string) {}

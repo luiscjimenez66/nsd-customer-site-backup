@@ -5,13 +5,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-common-property-box',
-  standalone: false,
   templateUrl: './common-property-box.component.html',
   styleUrls: ['./common-property-box.component.scss'],
 })
 export class CommonPropertyBoxComponent {
 
-  @Input() propertyData!: latestForRent;
+  @Input() propertyData: latestForRent;
 
   constructor(
     public propertyService: PropertyService, 

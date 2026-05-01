@@ -1,0 +1,34 @@
+<div class="filter-panel">
+    <div class="top-panel tab-icon">
+        <div class="filters respon-filter-content filter-button-group">
+            <ul>
+
+                <li (click)="getTab('all')" [ngClass]="{ 'active' : activeTab == 'all' }">
+                    <lord-icon [src]="'assets/icon-json/all.json'" trigger="hover" colors="primary:#121331,secondary:#121331"></lord-icon>
+                    <span>All</span>
+                </li>
+
+                <li (click)="getTab('sale')" [ngClass]="{ 'active' : activeTab == 'sale' }">
+                    <lord-icon [src]="'assets/icon-json/layers.json'" trigger="hover" colors="primary:#121331,secondary:#121331"></lord-icon>
+                    <span>Quartz</span>
+                </li>
+
+                <li (click)="getTab('rent')" [ngClass]="{ 'active' : activeTab == 'rent' }">
+                    <lord-icon [src]="'assets/icon-json/coffee-machine.json'" trigger="hover" colors="primary:#121331,secondary:#121331"></lord-icon>
+                    <span>Kitchen</span>
+                </li>
+
+                <li (click)="getTab('trend')" [ngClass]="{ 'active' : activeTab == 'trend' }">
+                    <lord-icon [src]="'assets/icon-json/sink.json'" trigger="hover" colors="primary:#121331,secondary:#121331"></lord-icon>
+                    <span>Bathrooms</span>
+                </li>
+
+                <li (click)="openFilter()" [ngClass]="{ 'active' : activeTab == 'filter' }">
+                    <lord-icon [src]="'assets/icon-json/filter.json'" trigger="hover" colors="primary:#121331,secondary:#121331"></lord-icon>
+                    <span>Advance search </span>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</div>

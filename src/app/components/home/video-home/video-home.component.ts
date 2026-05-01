@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 // SERVICES
@@ -10,23 +10,18 @@ import { UnsubscriberService } from '../../../shared/services/unsubscriber.servi
 
 @Component({
   selector: 'app-video-home',
-  standalone: false,
-  templateUrl: './video-home.component.html',
+ templateUrl: './video-home.component.html',
   styleUrl: './video-home.component.scss'
 })
-export class VideoHomeComponent extends UnsubscriberService implements OnInit {
+export class VideoHomeComponent extends UnsubscriberService {
 
   videoUrl: string | null = null;
   videoImage = 'assets/images/others/1.jpg';
 
   constructor(private modal: NgbModal,
-              private _applicationService: ApplicationService,
-              private _cdr: ChangeDetectorRef
+              private _applicationService: ApplicationService
   ) {
     super();
-  }
-
-  ngOnInit(): void {
     this.anotherSubscription = this._applicationService.getVideoInformation().subscribe({
       next: (videoInformation) => {
         if (videoInformation) {
@@ -37,7 +32,6 @@ export class VideoHomeComponent extends UnsubscriberService implements OnInit {
           if (videoInformation.backgroundImage) {
             this.videoImage = videoInformation.backgroundImage;
           }
-          this._cdr.detectChanges();
         }
       }
     });

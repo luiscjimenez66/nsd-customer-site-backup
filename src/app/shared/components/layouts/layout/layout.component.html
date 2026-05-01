@@ -1,0 +1,13 @@
+<ng-container *ngIf="isConfigurationLoaded && isWebsiteAuthorized">
+    <app-header></app-header>
+    <router-outlet></router-outlet>
+    <app-footer></app-footer>
+</ng-container>
+
+
+<ng-container *ngIf="isConfigurationLoaded && !isWebsiteAuthorized">
+    <router-outlet></router-outlet>
+</ng-container>
+
+
+<app-loader *ngIf="!isConfigurationLoaded"></app-loader>

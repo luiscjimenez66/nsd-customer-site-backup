@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
 // INTERFACES
@@ -10,12 +10,11 @@ import { ApplicationService } from '../../../shared/services/application.service
 import { UnsubscriberService } from '../../../shared/services/unsubscriber.service';
 
 @Component({
-    selector: 'app-colecctions-home',
-    standalone: false,
-    templateUrl: './colecctions-home.component.html',
-    styleUrl: './colecctions-home.component.scss'
+  selector: 'app-colecctions-home',
+ templateUrl: './colecctions-home.component.html',
+  styleUrl: './colecctions-home.component.scss'
 })
-export class ColecctionsHomeComponent extends UnsubscriberService implements OnInit {
+export class ColecctionsHomeComponent extends UnsubscriberService {
 
     desc = 'Explore our curated collections: a symphony of style and sophistication.';
 
@@ -46,18 +45,11 @@ export class ColecctionsHomeComponent extends UnsubscriberService implements OnI
     };
 
     constructor(private _router: Router,
-                private _applicationService: ApplicationService,
-                private _cdr: ChangeDetectorRef
+                private _applicationService: ApplicationService
     ) {
         super();
-    }
-
-    ngOnInit(): void {
         this.anotherSubscription = this._applicationService.getCompositionCollections().subscribe({
-            next: (subCategories) => {
-                this.subCategories = subCategories;
-                this._cdr.detectChanges();
-            }
+            next: (subCategories) => this.subCategories = subCategories
         });
     }
 

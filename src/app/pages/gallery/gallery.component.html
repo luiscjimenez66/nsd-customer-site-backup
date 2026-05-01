@@ -20,7 +20,7 @@
                 <app-filter-panel-selector [buttonClass]="'color-2 btn-pill'" (searchButton)="filterSearchButton($event)"></app-filter-panel-selector>
 
 
-                <div
+                <div 
                     gallerize
                     infiniteScroll
                     (scrolled)="onScroll()"
@@ -28,31 +28,22 @@
                     [infiniteScrollThrottle]="150"
                     [infiniteScrollDisabled]="infiniteScrollDisabled"
                     class="column-sm row grid ratio2_3 zoom-gallery-multiple">
-
-                    <div
-                        class="col-lg-3 col-sm-6 sale grid-item"
-                        *ngFor="let picture of visiblePictures$ | async; trackBy: trackByPictureId">
-
+                    
+                    <div class="col-lg-3 col-sm-6 sale grid-item wow fadeInUp" *ngFor="let picture of pictures; let index = index" appIntersectionObserver [picture]="picture" (visibilityChange)="onVisibilityChange($event)">
                         <div class="grid-box">
+
                             <div class="overlay">
                                 <div class="portfolio-image">
-                                    <img
-                                        [src]="picture.url"
-                                        [alt]="picture.projectNumber"
-                                        class="bg-size"
-                                        style="cursor: pointer; pointer-events: auto;"
-                                        (click)="openLightbox(picture.globalIndex)"
-                                        loading="lazy">
+                                    
+                                    <div *ngIf="!picture.isImageVisible" class="bg-size"></div>
+
+                                    <a *ngIf="picture.isImageVisible" [style.background-image]="'url(' + picture.url + ')'" class="bg-size" (click)="openLightbox(index)"></a>                                 
                                 </div>
                             </div>
+
                         </div>
-
                     </div>
-
-                    <div class="loading-indicator" *ngIf="isLoading">
-                        Loading more images...
-                    </div>
-
+                    
                 </div>
 
             </div>

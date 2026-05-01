@@ -3,7 +3,6 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-title',
   templateUrl: './title.component.html',
-  standalone: false,
   styleUrls: ['./title.component.scss'],
 })
 export class TitleComponent {
@@ -17,6 +16,6 @@ export class TitleComponent {
   @Input() svgIcon: boolean = false;
   @Input() type: string = '';
   @Input() svgClass: boolean = false;
-  @Input() descClass: string = '';
+  @Input() descClass: string;
 
 }

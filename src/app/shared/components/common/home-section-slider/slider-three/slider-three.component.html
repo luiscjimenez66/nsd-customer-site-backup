@@ -1,0 +1,53 @@
+@if(homeSectionSliderData){ <!--3-->
+  <owl-carousel-o class="carousel" [options]="Options">
+    @for(sliderData of homeSectionSliderData; track sliderData){
+      <ng-template carouselSlide>
+        <div class="slide">
+          <div>
+            <div class="slider-image bg-size" [style.background-image]="'url('+sliderData.img +')'">
+              <img [src]="sliderData.img" alt="property-image" class="img-fluid bg-img" style="display: none;">
+              <div class="container">
+                  <button type="button" class="btn btn-lg btn-gradient btn-pill color-2 position-button" [routerLink]="['/property/image-box']">BOOK A DESIGN APPOINTMENT</button>
+                  <!--<div class="row">
+                      <div class="col-xl-6 col-lg-7 col-md-8 col-sm-10">
+
+                          <div class="home-content">-->
+
+                              <!--<h6 class="line-right">#Discover the NSD difference today!</h6>
+                              <h1>{{ sliderData.title }}</h1>
+                              <p class="font-roboto">{{ sliderData.subTitle }}</p>-->
+                              <!--<h6 class="font-color4 font-roboto mb-0">
+                  <img src="assets/images/icon/bed.png" class="img-icon me-2" alt="bed-icon">
+                  {{ sliderData.bad }} Bedroom
+                  <span class="mx-2">|</span><img src="assets/images/icon/bathroom.png" class="img-icon me-2" alt="bathroom-icon">
+
+                  {{ sliderData.bath }} Bathroom
+                  <span class="mx-2">|</span>
+                  <img src="assets/images/icon/sq.png" class="img-icon" alt="ruler-icon">
+
+                  {{ sliderData.sqft }} Sq Ft
+                </h6>-->
+                              <!--@if(sliderData.price){
+                  <h2>{{ sliderData.price | currencySymbol: propertyService.Currency }}</h2>
+                }-->
+                              <!--<a href="javascript:void(0)" class="btn btn-gradient color-4 btn-lg" [routerLink]="['/property/image-box']">bBOOK A DESIGN APPOINTMENT</a>-->
+                              <!--<div class="square-bg"></div>
+                          </div>
+                      </div>
+
+                  </div>-->
+                  <!--<div class="row">
+        <div class="col-xl-7 col-lg-8 col-md-9 col-sm-10">
+            <div class="looking-icons pt-2">
+                <app-looking-for-icons [text]="false"></app-looking-for-icons>
+            </div>
+        </div>
+    </div>-->
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    }
+  </owl-carousel-o>
+}

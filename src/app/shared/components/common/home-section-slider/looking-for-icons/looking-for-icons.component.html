@@ -1,0 +1,21 @@
+@if(text){
+  <h5>What are you looking for?</h5>
+}
+
+<ul>
+  @for(data of lookingForData; track data){
+    <li>
+        <div class="list-item-container">
+            <a href="javascript:void(0)" class="looking-icon" [routerLink]="data.path">
+                <app-feather-icons [icon]="data.icon"></app-feather-icons>
+
+                <!--<app-feather-icons [icon]="'map-pin'" class="me-2"></app-feather-icons>
+                <app-feather-icons [icon]="'phone-call'"></app-feather-icons>
+                <app-feather-icons [icon]="'camera'"></app-feather-icons>-->
+                <h6>{{ data.title }}</h6>
+            </a>
+        </div>
+      
+    </li>
+  }
+</ul>

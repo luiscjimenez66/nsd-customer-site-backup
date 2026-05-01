@@ -9,18 +9,16 @@ import { UnsubscriberService } from '../../../shared/services/unsubscriber.servi
 
 @Component({
   selector: 'app-projects-home',
-  standalone: false,
   templateUrl: './projects-home.component.html',
   styleUrl: './projects-home.component.scss'
 })
 export class ProjectsHomeComponent extends UnsubscriberService implements OnInit {
-    
     public latestPropertyData: latestForRent[] = [];
     public title = 'classic';
     public openTab: number = 1;
-    public lookingForData?: latestForRent[];
+    public lookingForData: latestForRent[];
     tagClass: string = '';
-    propertyListingData?: latestForRent;
+    propertyListingData: latestForRent;
 
     constructor(public propertyService: PropertyService) { 
         super();

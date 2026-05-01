@@ -1,41 +1,41 @@
-import { Component, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component } from '@angular/core';
 
 // INTERFACES
 import { homeSectionSlider } from '../../../shared/interface/general.interface';
-import { OwlOptions } from 'ngx-owl-carousel-o';
+import { ApplicationService } from '../../../shared/services/application.service';
+import { UnsubscriberService } from '../../../shared/services/unsubscriber.service';
 
 @Component({
   selector: 'app-slider-home',
-  standalone: false,
   templateUrl: './slider-home.component.html',
   styleUrl: './slider-home.component.scss'
 })
-export class SliderHomeComponent {
+export class SliderHomeComponent extends UnsubscriberService {
+    
+    homeSectionSliderData: homeSectionSlider[] = [];
+    
+    Options = {
+        items: 1,
+        loop: true,
+        nav: true,
+        dots: false,
+        navText: [
+            "<i class='fa fa-arrow-left'></i>",
+            "<i class='fa fa-arrow-right'></i>",
+        ],
+    };
 
-  @Input() homeSectionSliderData: homeSectionSlider[] = [];
-
-  options: OwlOptions = {
-    items: 1,
-    loop: true,
-    mouseDrag: false,
-    touchDrag: false,
-    pullDrag: false,
-    dots: true,
-    navText: ["<i class='fa fa-arrow-left'></i>", "<i class='fa fa-arrow-right'></i>"],
-    responsive: {
-      0: { items: 1 },
-      400: { items: 1 },
-      740: { items: 1 },
-      940: { items: 1 }
-    },
-    nav: true
-  };
-
-  constructor(private router: Router) {
-  }
-
-  navigateToContactUs(): void {
-    this.router.navigate(['/contact-us']);
-  }
+    constructor(private _applicationService: ApplicationService
+    ) {
+        super();
+        this.anotherSubscription = this._applicationService.getBanners().subscribe({
+            next: (externalWebsitePictures) => {
+                if (externalWebsitePictures) {
+                    externalWebsitePictures.forEach(item => {                        
+                        this.homeSectionSliderData.push({ img: item.repositoryFile.url });
+                    });
+                }
+            }
+        });
+    }
 }

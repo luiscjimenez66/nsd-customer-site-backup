@@ -1,0 +1,43 @@
+@if(agentsData){
+<owl-carousel-o [options]="Options">
+    @for(data of agentsData; track data){
+    <ng-template carouselSlide>
+        <div style="margin-right:50px;">
+            <div class="about-content">
+                <div class="about-image service-img">
+                    <div class="bg-size bg-service-size" [style.background-image]="'url('+data.img+')'">
+                        <img [src]="data.img" class="img-fluid bg-img" alt="user-image" style="display: none;">
+                    </div>
+                    <div class="about-overlay"></div>
+                    <div class="overlay-content top-service">
+                        <ul>
+                            <li>
+                                <a href="javascript:void(0)" class="btn btn-gradient color-4 mt-2 centered-btn" [ngClass]="tagClass" [routerLink]="['/agent/agent-profile']">
+                                    <app-feather-icons [icon]="'eye'"></app-feather-icons>
+                                </a>
+                            </li>
+                           
+                        </ul>
+                        <span>Explore</span>
+                    </div>
+                </div>
+                <div class="our-details service-img">
+                    <a href="javascript:void(0)">
+                        <h3 class="d-flex custom-flex">
+                            {{ data.title }}
+                            <span class="label-heart ms-2" [ngClass]="tagClass">
+                               <i class="fas fa-hand-holding-heart"></i>
+                            </span>
+                        </h3>
+                    </a>
+                   <p class="font-roboto truncate">{{ data.desc }}</p>
+                    <a href="javascript:void(0)" class="btn btn-gradient color-4 mt-2 centered-btn" [ngClass]="tagClass" [routerLink]="['/agent/agent-profile']">
+                        <app-feather-icons [icon]="'eye'"></app-feather-icons>View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+    }
+</owl-carousel-o>
+}

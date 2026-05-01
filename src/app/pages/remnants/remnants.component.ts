@@ -3,12 +3,10 @@ import { eCategories } from '../../shared/enum/eCategories.enum';
 
 @Component({
   selector: 'app-remnants',
-  standalone: false,
   templateUrl: './remnants.component.html',
   styleUrl: './remnants.component.scss'
 })
 export class RemnantsComponent implements OnInit {
-
   routerLink = '';
   parent = 'Home';
   isPageLoad = false;
@@ -26,7 +24,9 @@ export class RemnantsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.isPageLoad = true;
+    setTimeout(() => {
+      this.isPageLoad = true;
+    }, 0);
   }
 
   sortFilter(value: string) {

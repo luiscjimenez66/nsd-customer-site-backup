@@ -5,14 +5,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-property-box-one',
-  standalone: false,
   templateUrl: './property-box-one.component.html',
   styleUrls: ['./property-box-one.component.scss']
 })
 export class PropertyBoxOneComponent {
 
-  @Input() propertyData!: latestForSale;
-  @Input() tagClass: string = '';
+  @Input() propertyData: latestForSale;
+  @Input() tagClass: string;
 
   constructor(
     public propertyService: PropertyService,

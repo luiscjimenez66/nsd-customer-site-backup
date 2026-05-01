@@ -2,14 +2,13 @@ export interface Remnant {
     remnantId: number;
     subCategoryName: string;
     productName: string;
+    remnantName?: string;
     thicknessName: string;
     finishName: string;
     barcode: string;
     location: string;
-    remnantName: string;
     width: number;
     length: number;
-    prices: number;
     salePrice: number;
     
     pictures: RemnantPicture[];

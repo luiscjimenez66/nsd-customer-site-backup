@@ -6,12 +6,11 @@ import { Lightbox } from 'ng-gallery/lightbox';
 import { latestForRent } from '../../../../../shared/interface/property';
 import { PropertyBoxGridService } from '../../../../services/property-box-grid.service';
 import { PropertyService } from '../../../../services/property.service';
-import { addWishlistItem } from '../../../../store/actions/wishlist.action';
 import { addCompareItem } from '../../../../../shared/store/actions/compare.action';
+import { addWishlistItem } from '../../../../store/actions/wishlist.action';
 
 @Component({
   selector: 'app-property-box-two',
-  standalone: false,
   templateUrl: './property-box-two.component.html',
   styleUrls: ['./property-box-two.component.scss'],
 })
@@ -19,10 +18,10 @@ import { addCompareItem } from '../../../../../shared/store/actions/compare.acti
 export class PropertyBoxTwoComponent {
 
   @Input() title: string = '';
-  @Input() latestForRentData!: latestForRent;
+  @Input() latestForRentData: latestForRent;
   @Input() textColor: boolean = false;
-  @Input() tagClass: string = '';
-  @Input() data?: number;
+  @Input() tagClass: string;
+  @Input() data: number;
   @Input() listView: boolean = false;
   @Input() thumbnail: boolean = false;
   @Input() thumbnail_video: boolean = false;
@@ -38,8 +37,7 @@ export class PropertyBoxTwoComponent {
   public col_md_12: boolean = false;
 
   public favouriteData: latestForRent[] = [];
-  public items?: GalleryItem[];
-
+    public items: GalleryItem[];
   constructor(
     public gallery: Gallery,
     public lightbox: Lightbox,
@@ -58,25 +56,22 @@ export class PropertyBoxTwoComponent {
     //  thumbPosition: ThumbnailsPosition.Top,
     //});
   }
+    openLightboxForAllImages() {
+        const images = this.latestForRentData.img.filter(image => image.fileType === 'image');
+        this.items = images.map(item => new ImageItem({ src: item.url, thumb: item.url }));
 
-  openLightboxForAllImages() {
+        const lightboxRef = this.gallery.ref('lightbox');
 
-    const images = this.latestForRentData && this.latestForRentData.img.filter(image => image.fileType === 'image');
-    this.items = images && images.map(item => new ImageItem({ src: item.url, thumb: item.url }));
+        lightboxRef.setConfig({
+            imageSize: ImageSize.Cover,
+            thumbPosition: ThumbnailsPosition.Top,
+        });
+        this.lightbox.open()
+        lightboxRef.load(this.items)
+     
+    }
 
-    const lightboxRef = this.gallery.ref('lightbox');
 
-    lightboxRef.setConfig({
-        imageSize: ImageSize.Cover,
-        thumbPosition: ThumbnailsPosition.Top,
-    });
-
-    if (this.items) {
-      this.lightbox.open()
-      lightboxRef.load(this.items);
-    }      
-    
-  }
 
   ngDoCheck() {
     this.col_lg_6 = this.propertyBoxGridService.col_lg_6;

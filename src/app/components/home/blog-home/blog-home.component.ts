@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 // INTERFACES
 import { Article } from '../../../shared/interface/article.interface';
@@ -9,12 +9,11 @@ import { UnsubscriberService } from '../../../shared/services/unsubscriber.servi
 
 @Component({
     selector: 'app-blog-home',
-    standalone: false,
     templateUrl: './blog-home.component.html',
     styleUrl: './blog-home.component.scss'
 })
-export class BlogHomeComponent extends UnsubscriberService implements OnInit {
-
+export class BlogHomeComponent extends UnsubscriberService {
+    
     title = 'corporate';
     tagClass: string = '';
     svgClass: boolean = true;
@@ -40,19 +39,14 @@ export class BlogHomeComponent extends UnsubscriberService implements OnInit {
         },
     };
 
-    get timezoneId() { return this._applicationService.companyInfo?.mainBranchOffice?.timezoneId;  }
+    get timezoneId() { return <string>this._applicationService.companyInfo.mainBranchOffice?.timezoneId;  }
 
-    constructor(private _applicationService: ApplicationService,
-                private _cdr: ChangeDetectorRef
+    constructor(private _applicationService: ApplicationService
     ) {
         super();
-    }
-
-    ngOnInit(): void {
         this.anotherSubscription = this._applicationService.getArticles().subscribe({
             next: (articles) => {
                 this.articles = articles;
-                this._cdr.detectChanges();
             }
         });
     }

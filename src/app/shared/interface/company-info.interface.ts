@@ -29,5 +29,4 @@ export interface ExternalConfigurationWebsite {
     menuFontSize: number;
 
     menuFontColor?: Color;
-    companyInformation?: CompanyInfo;
 }

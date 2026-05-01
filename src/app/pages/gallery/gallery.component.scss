@@ -43,35 +43,6 @@ button {
 }
 
 /* GALLERY */
-.grid-item {
-    .grid-box {
-        height: 187px; // Fixed height for all gallery items
-        overflow: hidden;
-
-        .overlay {
-            height: 100%;
-
-            .portfolio-image {
-                height: 100%;
-            }
-        }
-    }
-
-    img.bg-size {
-        width: 100%;
-        height: 100%;
-        object-fit: cover; // Maintains aspect ratio while filling the container
-        display: block;
-    }
-}
-
-.loading-indicator {
-    text-align: center;
-    padding: 20px;
-    color: var(--theme-default);
-    font-weight: 500;
-}
-
 .lightbox-content {
     position: absolute; /* Para asegurarse de que flote sobre la imagen */
     bottom: 20px; /* Ajusta segun la posicion deseada */

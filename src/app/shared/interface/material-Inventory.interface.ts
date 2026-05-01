@@ -2,8 +2,8 @@ export interface MaterialInventory {
     materialId: number;
     subCategoryName: string;
     productName: string;
-    extraDescription: string;
     productDescription: string;
+    extraDescription?: string;
     thicknessName: string;
     finishName: string;
     blockNumber: string;

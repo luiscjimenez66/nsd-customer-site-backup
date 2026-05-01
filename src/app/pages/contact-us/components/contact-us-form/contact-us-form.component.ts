@@ -8,7 +8,6 @@ import { ReCaptcha2Component } from 'ngx-captcha';
 
 @Component({
   selector: 'app-contact-us-form',
-  standalone: false,
   templateUrl: './contact-us-form.component.html',
   styleUrls: ['./contact-us-form.component.scss']
 })

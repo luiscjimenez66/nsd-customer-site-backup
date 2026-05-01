@@ -1,0 +1,31 @@
+{
+  "agents": [
+    {
+      "id": 1,
+      "type": "corporate",
+      "img": "assets/images/about/selection.jpg",
+      "name": "",
+      "title": "Selection",
+      "email": "",
+      "desc": "Find granite, quartz, marble. Bring photo; locate in inventory or special order. See showroom samples for surface visualization."
+    },
+    {
+      "id": 2,
+      "type": "corporate",
+      "img": "assets/images/about/fabrication.jpg",
+      "name": "service of",
+      "title": "Fabrication",
+      "email": "",
+      "desc": "Cutting-edge tech for in-house fabrication maintains quality. Direct collaboration ensures flawless countertops."
+    },
+    {
+      "id": 3,
+      "type": "corporate",
+      "img": "assets/images/about/installation.jpg",
+      "name": "",
+      "title": "Installation",
+      "email": "",
+      "desc": "High-quality work, fast turnaround, prioritizing quality and affordability. Committed to delivering value, modern solutions."
+    }
+  ]
+}

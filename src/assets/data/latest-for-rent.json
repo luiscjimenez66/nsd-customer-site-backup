@@ -1,0 +1,1864 @@
+{
+  "latestForRent" : [
+    {
+      "id": 1,
+      "type": [
+        "slider_filter_search",
+        "image_content",
+        "typed_image",
+        "modern_video"
+      ],
+      "img": [
+        {
+          "url": "assets/video/video.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/foto1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/2.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/3.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/2.jpg",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-HWS-3219",
+      "title": "Workstation Sink",
+      "price": "NSD CODE: NSD-9-00000001",
+      "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+      "bed": "17″ x 18″",
+      "bath": null,
+      "sqft": "35 1/4″ x 18",
+      "rooms": 1,
+      "date": "March 25, 2023",
+      "rent": true,
+      "propertyType": "dolomite",
+      "agencies": "Lincoln",
+      "params": [ "dolomite", "for_sale", "Lincoln", "b1", "ba1", "r2" ]
+    },
+    {
+      "id": 2,
+      "type": [
+        "slider_filter_search",
+        "image_content",
+        "typed_image",
+        "modern_video"
+      ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/foto1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/6.jpg",
+      "propertyStatus": "For Rent",
+      "labels": [ "fees", "openHouse" ],
+      "country": "SKU: NSD-HS-6040-2816",
+      "title": "60-40 Handmade Sink",
+      "price": "NSD CODE: NSD-9-00000009",
+      "details": "Categories: Handmade, Sinks -Tags: Handmade, sink.",
+      "bed": 2,
+      "bath": 1,
+      "sqft": 6000,
+      "rooms": 2,
+      "date": "December 1, 2023",
+      "propertyType": "family_house",
+      "agencies": "Blue Sky",
+      "params": [ "family_house", "for_rent", "Lincoln", "b2", "ba1", "r2" ]
+    },
+    {
+      "id": 3,
+      "type": [
+        "slider_filter_search",
+        "image_content",
+        "typed_image",
+        "modern_video"
+      ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/foto1.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/4.jpg",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-HSBS-3016",
+      "title": "Handmade Single Bowl",
+      "price": "NSD CODE: NSD-9-00000013",
+      "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink",
+      "bed": 2,
+      "bath": 2,
+      "sqft": 7000,
+      "rooms": 3,
+      "date": "June 20, 2023",
+      "rent": true,
+      "propertyType": "duplex",
+      "agencies": "Zephry",
+      "params": [ "duplex", "for_sale", "Zephry", "b2", "ba2", "r3" ]
+    },
+  {
+    "id": 4,
+    "type": [
+      "slider_filter_search",
+      "image_content",
+      "typed_image",
+      "modern_video"
+    ],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/22.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["fees", "openHouse"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Merrick in Spring Way",
+    "price": "NSD CODE: NSD-9-00000009",
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "bed": 2,
+    "bath": 1,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "February 6, 2019",
+    "propertyType": "duplex",
+    "agencies": "Premiere",
+    "params": ["duplex","for_rent", "Premiere", "b2", "ba1", "r3"]
+  },
+  {
+    "id": 5,
+    "type": [
+      "slider_filter_search",
+      "image_content",
+      "typed_image",
+      "modern_video"
+    ],
+    "img": [
+      {
+        "url": "assets/images/property/1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/23.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto1.jpg",
+    "propertyStatus": "For Sale",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Merrick in Spring Way",
+    "price": "NSD CODE: NSD-9-00000009",
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "bed": 3,
+    "bath": 2,
+    "sqft": 3000,
+    "rooms": 4,
+    "date": "April 6, 2023",
+    "rent": true,
+    "labels": ["sale"],
+    "propertyType": "granite",
+    "agencies": "Lincoln",
+    "params": ["granite","for_sale", "Lincoln", "b3", "ba2", "r4"]
+  },
+  {
+    "id": 6,
+    "type": [
+      "slider_filter_search",
+      "image_content",
+      "typed_image",
+      "modern_video"
+    ],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/22.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["fees", "openHouse"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Little Acorn Farm",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "bed": 5,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 5,
+    "date": "August 4, 2023",
+    "propertyType": "family_house",
+    "agencies": "Blue Sky",
+    "params": ["family_house","for_rent", "Blue Sky", "b5", "ba4", "r5"]
+  },
+  {
+    "id": 7,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/10.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Sale",
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "High Valley Fields",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink",
+    "home": "Virtual Home",
+    "bed": 1,
+    "bath": 1,
+    "sqft": 2500,
+    "rooms": 1,
+    "date": "June 27, 2023",
+    "rent": true,
+    "labels": ["sale"],
+    "propertyType": "office",
+    "agencies": "Lincoln",
+    "params": ["office","for_sale", "Lincoln", "b1", "ba1", "r1"]
+  },
+    {
+      "id": 8,
+      "type": "corporate",
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/foto1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/4.jpg",
+      "propertyStatus": "For Rent",
+      "country": "SKU: NSD-HSBS-3016",
+      "title": "Handmade Single Bowl",
+      "price": "NSD CODE: NSD-9-00000013",
+      "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink.",
+      "home": "Virtual Home",
+      "bed": 1,
+      "bath": 1,
+      "sqft": 1500,
+      "rooms": 2,
+      "date": "June 20, 2023",
+      "propertyType": "duplex",
+      "agencies": "Premiere",
+      "labels": [ "fees", "openHouse" ],
+      "params": [ "duplex", "for_rent", "Premiere", "b1", "ba1", "r2" ]
+    },
+  {
+    "id": 9,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto3.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Hillock Corner",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink.",
+    "home": "Awesome Home",
+    "bed": 2,
+    "bath": 1,
+    "sqft": 1558,
+    "rooms": 3,
+    "date": "July 7, 2018",
+    "propertyStatus": "For Rent",
+    "propertyType": "dolomite",
+    "agencies": "Zephry",
+    "labels": ["fees", "openHouse"],
+    "params": ["dolomite","for_rent", "Zephry", "b2", "ba1", "r3"]
+  },
+  {
+    "id": 10,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto2.jpg",
+    "propertyStatus": "For Rent",
+    "label": ["fees", "open house"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Hollybrook Nursery",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "home": "Virtual Home",
+    "bed": 3,
+    "bath": 1,
+    "sqft": 7430,
+    "rooms": 4,
+    "date": "August 4, 2023",
+    "propertyType": "family_house",
+    "agencies": "Blue Sky",
+    "labels": ["fees", "openHouse"],
+    "params": ["family_house","for_rent", "Blue Sky", "b3", "ba1", "r4"]
+  },
+  {
+    "id": 11,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto3.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto2.jpg",
+    "propertyStatus": "For Rent",
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Merrick in Spring Way",
+    "price": 3000,
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "home": "Virtual Home",
+    "bed": 5,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "September 6, 2017",
+    "rent": true,
+    "labels": ["sold"],
+    "propertyType": "granite",
+    "agencies": "Lincoln",
+    "params": ["granite","for_rent", "Lincoln", "b5", "ba4", "r6"]
+  },
+  {
+    "id": 12,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/10.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto1.jpg",
+    "propertyStatus": "For Rent",
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Smith Family Farms",
+    "price": 2000,
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "home": "Virtual Home",
+    "bed": 1,
+    "bath": 2,
+    "sqft": 5000,
+    "rooms": 1,
+    "date": "October 1, 2023",
+    "propertyType": "dolomite",
+    "agencies": "Premiere",
+    "labels": ["fees", "openHouse"],
+    "params": ["dolomite","for_rent", "Premiere", "b1", "ba2", "r1"]
+  },
+  {
+    "id": 13,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/17.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto1.jpg",
+    "propertyStatus": "For Rent",
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Merrick in Spring Way",
+    "price": 2000,
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "home": "Virtual Home",
+    "bed": 2,
+    "bath": 1,
+    "sqft": 1500,
+    "rooms": 2,
+    "date": "November 1, 2023",
+    "rent": true,
+    "propertyType": "dolomite",
+    "agencies": "Zephry",
+    "labels": ["fees", "openHouse"],
+    "params": ["dolomite","for_rent", "Zephry", "b2", "ba1", "r2"]
+  },
+  {
+    "id": 14,
+    "type": "corporate",
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/17.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto3.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/17.jpg",
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Hillock Corner",
+    "price": 1558,
+    "details": "Designed and crafted in Northern Italy, near the primary center of .....",
+    "home": "Virtual Home",
+    "bed": 3,
+    "bath": 3,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "December 1, 2019",
+    "propertyStatus": "For Sale",
+    "propertyType": "town_house",
+    "agencies": "Blue Sky",
+    "labels": ["sold"],
+    "params": ["town_house","for_sale", "Blue Sky", "b3", "ba3", "r3"]
+  },
+    {
+      "id": 15,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/2.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/1.jpg",
+      "propertyStatus": "For Sale",
+      "propertyType": "granite",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-BS-1414",
+      "title": "14-14 Bar Sink",
+      "price": "NSD CODE: NSD-9-00000001",
+      "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink",
+      "bed": "14″x14″",
+      "bath": "14-14 ",
+      "sqft": "14″x14″",
+      "rooms": 1,
+      "date": "August 4, 2023",
+      "agencies": "Lincoln",
+      "params": [ "granite", "for_sale", "Lincoln", "b4", "ba4", "r1" ]
+    },
+    {
+      "id": 16,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/2.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/2.jpg",
+      "propertyStatus": "For Sale",
+      "propertyType": "family_house",
+      "labels": [ "fees", "openHouse" ],
+      "country": "SKU: Nsd-Hws-3219",
+      "title": "Workstation Sink",
+      "price": "NSD CODE: NSD-9-00000001",
+      "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+      "bed": "17″ x 18″",
+      "bath": "",
+      "sqft": "35 1/4",
+      "rooms": 1,
+      "date": "May 14, 2023",
+      "agencies": "Zephry",
+      "params": [ "family_house", "for_sale", "Zephry", "b4", "ba4", "r1" ]
+    },
+  {
+    "id": 17,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Sale",
+    "propertyType": "duplex",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Merrick in Spring Way",
+    "price": "NSD CODE: NSD-9-00000009",
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 1,
+    "date": "December 1, 2023",
+    "agencies": "Lincoln",
+    "params": ["duplex","for_sale", "Lincoln", "b4", "ba4", "r1"]
+  },
+    {
+      "id": 18,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/6.jpg",
+      "propertyStatus": "For Sale",
+      "propertyType": "office",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-HSBS-3016",
+      "title": "Handmade Single Bowl",
+      "price": "NSD CODE: NSD-9-00000013",
+      "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+      "bed": 4,
+      "bath": 4,
+      "sqft": 5000,
+      "rooms": 1,
+      "date": "June 20, 2023",
+      "agencies": "Lincoln",
+      "params": [ "office", "for_sale", "Lincoln", "b4", "ba4", "r1" ]
+    },
+  {
+    "id": 19,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Sale",
+    "propertyType": "dolomite",
+    "labels": ["fees", "openHouse"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Hidden Spring Hideway",
+    "price": 9554,
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 1,
+    "date": "July 18, 2023",
+    "agencies": "Lincoln",
+    "params": [ "dolomite", "for_sale", "Lincoln", "b4", "ba4", "r1" ]
+  },
+    {
+      "id": 20,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/6.jpg",
+      "propertyStatus": "For Sale",
+      "propertyType": "family_house",
+      "labels": [ "sale" ],
+      "country": "SKU:  NSD-HS-6040-2816",
+      "title": "60-40 Handmade Sink",
+      "price": "NSD CODE: NSD-9-00000009",
+      "details": "Categories: Handmade, Sinks -Tags: Handmade, sink",
+      "bed": "28″x16″",
+      "bath": "60-40",
+      "sqft": "28″x16″",
+      "rooms": 1,
+      "date": "January 6, 2023",
+      "agencies": "Lincoln",
+      "params": [ "family_house", "for_sale", "Lincoln", "b4", "ba4", "r1" ]
+    },
+    {
+      "id": 21,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/1.jpg",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-BS-1414",
+      "title": "14-14 Bar Sink",
+      "price": "NSD CODE: NSD-9-00000001",
+      "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink",
+      "bed": "14″x14″",
+      "bath": "14-14 ",
+      "sqft": "14″x14″",
+      "rooms": 1,
+      "date": "January 20, 2023",
+      "propertyType": "granite",
+      "agencies": "Lincoln",
+      "params": [ "granite", "for_sale", "Lincoln", "b4", "ba4", "r1" ]
+    },
+    {
+      "id": 22,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/1.jpg",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-BS-1414",
+      "title": "14-14 Bar Sink",
+      "price": "NSD CODE: NSD-9-00000001",
+      "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink",
+      "bed": "14″x14″",
+      "bath": "14-14 ",
+      "sqft": "14″x14″",
+      "rooms": 1,
+      "date": "January 6, 2023",
+      "propertyType": "granite",
+      "agencies": "Lincoln",
+      "params": [ "granite", "for_sale", "Lincoln", "b3", "ba1", "r1" ]
+    },
+  {
+    "id": 23,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Hidden Spring Hideway",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Designed and crafted in Northern Italy, near the primary center of ....",
+    "bed": 5,
+    "bath": 3,
+    "sqft": 4500,
+    "rooms": 1,
+    "date": "June 20, 2023",
+    "propertyType": "granite",
+    "agencies": "Lincoln",
+    "params": ["granite","for_sale", "Lincoln", "b5", "ba3", "r1"]
+  },
+    {
+      "id": 24,
+      "type": [ "enterprise", "modern", "modern_video" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/4.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/2.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/6.jpg",
+          "fileType": "image"
+        },
+        {
+          "url": "assets/images/property/1.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/4.jpg",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "country": "SKU: NSD-HSBS-3016",
+      "title": "Handmade Single Bowl",
+      "price": "NSD CODE: NSD-9-00000013",
+      "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink",
+      "bed": "14″x14″",
+      "bath": "14-14 ",
+      "sqft": "30″x16″",
+      "rooms": 3,
+      "date": "December 1, 2023",
+      "propertyType": "family_house",
+      "agencies": "Zephry",
+      "params": [ "family_house", "for_sale", "Zephry", "b4", "ba4", "r3" ]
+    },
+  {
+    "id": 25,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/8.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["fees", "openHouse"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Allen’s Acres Way",
+    "price": 9554,
+    "details": "(NSD-BS-1414) - Categories: Bar, Sinks - Tags: bar, Nsd, sink.",
+    "bed": 3,
+    "bath": 1,
+    "sqft": 1000,
+    "rooms": 3,
+    "date": "January 6, 2023",
+    "propertyType": "family_house",
+    "agencies": "Zephry",
+    "params": ["family_house","for_rent", "Zephry", "b3", "ba1", "r3"]
+  },
+  {
+    "id": 26,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/8.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Hidden Spring Hideaway",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "This home provides wonderful entertaining spaces with a chef kitchen opening. Elegant retreat in a quiet Coral Gables setting...",
+    "bed": 5,
+    "bath": 3,
+    "sqft": 4500,
+    "rooms": 3,
+    "date": "June 20, 2023",
+    "propertyType": "family_house",
+    "agencies": "Zephry",
+    "params": ["family_house","for_rent", "Zephry", "b5", "ba3", "r3"]
+  },
+  {
+    "id": 27,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/8.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/8.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Passion For Property",
+    "price": 9554,
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "July 20, 2023",
+    "propertyType": "town_house",
+    "agencies": "Lincoln",
+    "params": ["town_house","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 28,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Precious Properties",
+    "price": 5446,
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "May 10, 2023",
+    "propertyType": "town_house",
+    "agencies": "Lincoln",
+    "params": ["town_house","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 29,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Property Professionals",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "December 8, 2023",
+    "propertyType": "town_house",
+    "agencies": "Lincoln",
+    "params": ["town_house","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 30,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/10.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/8.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/10.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Perfect Placements",
+    "price": 9775,
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "December 25, 2023",
+    "propertyType": "dolomite",
+    "agencies": "Lincoln",
+    "params": ["dolomite","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 31,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/8.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Little Magnolia Ranch",
+    "price": 3225,
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "January 25, 2023",
+    "propertyType": "dolomite",
+    "agencies": "Lincoln",
+    "params": ["dolomite","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 32,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Hidden Spring Hideaway",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 5,
+    "bath": 3,
+    "sqft": 4500,
+    "rooms": 3,
+    "date": "June 20, 2023",
+    "propertyType": "dolomite",
+    "agencies": "Lincoln",
+    "params": ["dolomite","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 33,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/8.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/4.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Merrick in Spring Way",
+    "price": 3225,
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "January 25, 2023",
+    "propertyType": "office",
+    "agencies": "Lincoln",
+    "params": ["office","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 34,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/4.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/2.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HSBS-3016",
+    "title": "Property Professionals",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 3,
+    "date": "December 8, 2023",
+    "propertyType": "office",
+    "agencies": "Lincoln",
+    "params": ["office","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 35,
+    "type": ["enterprise", "modern", "modern_video"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/2.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/1.jpg",
+        "fileType": "image"
+      },
+      {
+        "url": "assets/images/property/6.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/6.jpg",
+    "propertyStatus": "For Rent",
+    "labels": ["sale"],
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Hidden Spring Hideaway",
+    "price": "NSD CODE: NSD-9-00000013",
+    "details": "Elegant retreat in a quiet Coral Gables setting. This home provides wonderful entertaining spaces with a chef kitchen opening…",
+    "bed": 5,
+    "bath": 3,
+    "sqft": 4500,
+    "rooms": 3,
+    "date": "June 20, 2023",
+    "propertyType": "office",
+    "agencies": "Lincoln",
+    "params": ["office","for_rent", "Lincoln", "b4", "ba4", "r3"]
+  },
+  {
+    "id": 36,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto1.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "How Much is My House Worth",
+    "details": "This home provides entertaining spaces with kitchen opening",
+    "price": 2558,
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual office",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 1000,
+    "rooms": 2,
+    "date": "2023"
+  },
+  {
+    "id": 37,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto2.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "How Much is My Land Worth",
+    "details": "This home provides kitchen opening with entertaining spaces.",
+    "price": "NSD CODE: NSD-9-00000013",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual office",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "2023"
+  },
+    {
+      "id": 38,
+      "type": [ "classic", "search_tab" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/foto3.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/foto3.jpg",
+      "country": "SKU: NSD-HS-6040-2816",
+      "title": "How Much is My Office Worth..",
+      "details": "This Office provides Comfortable spaces with open area.",
+      "price": 2558,
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "home": "Virtual land",
+      "bed": 4,
+      "bath": 4,
+      "sqft": 4500,
+      "rooms": 3,
+      "date": "2023"
+    },
+  {
+    "id": 39,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto2.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "How Much is My House Worth",
+    "details": "This home provides kitchen opening with entertaining spaces.",
+    "price": "NSD CODE: NSD-9-00000013",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "2023"
+  },
+  {
+    "id": 40,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/home1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto1.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Premium Kitchen Solutions",
+    "details": "Kitchen Layout: A personalized cooking space in a multi-functional area.",
+    "price": "Estimated Duration: 6 months",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Kitchen Design",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 4000,
+    "rooms": 7,
+    "date": "2023",
+    "propertyType": "dolomite",
+    "propertyTab": 1
+  },
+    {
+      "id": 41,
+      "type": [ "classic", "search_tab" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/foto2.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/foto2.jpg",
+      "country": "SKU: NSD-HS-6040-2816",
+      "title": "Premium Kitchen Solutions",
+      "details": "Kitchen Layout: A personalized cooking space in a multi-functional area.",
+      "price": "Estimated Duration: 12 months",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "home": "3D Kitchen",
+      "bed": 4,
+      "bath": 4,
+      "sqft": 5000,
+      "rooms": 6,
+      "date": "2023",
+      "propertyType": "family_house",
+      "propertyTab": 1
+    },
+    {
+      "id": 42,
+      "type": [ "classic", "search_tab" ],
+      "img": [
+        {
+          "url": "assets/video/video2.mp4",
+          "fileType": "video"
+        },
+        {
+          "url": "assets/images/property/foto3.jpg",
+          "fileType": "image"
+        }
+      ],
+      "thumbnail": "assets/images/property/foto3.jpg",
+      "country": "SKU: NSD-HS-6040-2816",
+      "title": "Premium Kitchen Solutions",
+      "details": "Kitchen Layout: A personalized cooking space in a multi-functional area.",
+      "price": "Estimated Duration: 3 months",
+      "propertyStatus": "For Sale",
+      "labels": [ "sale" ],
+      "home": "Kitchen Space",
+      "bed": 4,
+      "bath": 4,
+      "sqft": 1000,
+      "rooms": 6,
+      "date": "2023",
+      "propertyType": "duplex",
+      "propertyTab": 1
+    },
+
+
+
+  {
+    "id": 48,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto3.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto3.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "How Much is My House Worth",
+    "details": "apartment An individual unit in a multi-unit building.",
+    "price": 5000,
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 4000,
+    "rooms": 6,
+    "date": "2023",
+    "propertyType": "town_house",
+    "propertyTab": 2
+  },
+  {
+    "id": 49,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto2.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto2.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Luxxe Choice Real Estate",
+    "details": "apartment An individual unit in a multi-unit building.",
+    "price": "NSD CODE: NSD-9-00000013",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "2023",
+    "propertyType": "duplex",
+    "propertyTab": 2
+  },
+  {
+    "id": 50,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/foto1.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/foto1.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "How Much is My House Worth",
+    "details": "apartment An individual unit in a multi-unit building.",
+    "price": "NSD CODE: NSD-9-00000013",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "2023",
+    "propertyType": "dolomite",
+    "propertyTab": 2
+  },
+  {
+    "id": 51,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/20.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/20.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Luxxe Choice Real Estate",
+    "details": "Different types of housing can be used same physical type.",
+    "price": "NSD CODE: NSD-9-00000013",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "2023",
+    "propertyType": "dolomite",
+    "propertyTab": 3
+  },
+  {
+    "id": 52,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/21.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/21.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "Homerus Realty Agents",
+    "details": "apartment An individual unit in a multi-unit building.",
+    "price": 2000,
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 900,
+    "rooms": 6,
+    "date": "2023",
+    "propertyType": "granite",
+    "propertyTab": 3
+  },
+  {
+    "id": 53,
+    "type": ["classic", "search_tab"],
+    "img": [
+      {
+        "url": "assets/video/video2.mp4",
+        "fileType": "video"
+      },
+      {
+        "url": "assets/images/property/22.jpg",
+        "fileType": "image"
+      }
+    ],
+    "thumbnail": "assets/images/property/22.jpg",
+    "country": "SKU: NSD-HS-6040-2816",
+    "title": "How Much is My House Worth",
+    "details": "Different types of housing can be used same physical type.",
+    "price": "NSD CODE: NSD-9-00000013",
+    "propertyStatus": "For Sale",
+    "labels": ["sale"],
+    "home": "Virtual Home",
+    "bed": 4,
+    "bath": 4,
+    "sqft": 5000,
+    "rooms": 6,
+    "date": "2023",
+    "propertyType": "family_house",
+    "propertyTab": 3
+  }
+]
+}

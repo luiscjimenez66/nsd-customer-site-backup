@@ -3,7 +3,6 @@ import { WebsiteConfigurationService } from '../../../../services/website-config
 
 @Component({
   selector: 'app-features',
-  standalone: false,
   templateUrl: './features.component.html',
   styleUrls: ['./features.component.scss'],
 })

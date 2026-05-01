@@ -8,7 +8,6 @@ import { addWishlistItem } from '../../../../store/actions/wishlist.action';
 
 @Component({
   selector: 'app-property-box-three',
-  standalone: false,
   templateUrl: './property-box-three.component.html',
   styleUrls: ['./property-box-three.component.scss'],
 })
@@ -16,8 +15,8 @@ export class PropertyBoxThreeComponent {
 
   @Input() title: string = '';
   @Input() data: number = 0;
-  @Input() propertyListingData!: latestForRent;
-  @Input() tagClass: string = '';
+  @Input() propertyListingData: latestForRent;
+  @Input() tagClass: string;
 
   public Options = {
     items: 1,

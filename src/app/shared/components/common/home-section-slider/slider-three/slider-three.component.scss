@@ -1,0 +1,20 @@
+
+.slider-image {
+    position: relative;
+    /*height: 100%;*/ /* Ensures the div takes the height based on its parent */
+
+    .position-button {
+        position: absolute;
+        top: 40px; /* Ajusta este valor para mover el botón más abajo */
+        z-index: 10;
+    }
+
+    @media (max-width: 575px) {
+        height: 54vh !important;
+        min-height: 479px !important;
+
+        .position-button {
+            top: 30px; /* Ajusta este valor según sea necesario para la posición en móviles */
+        }
+    }
+}

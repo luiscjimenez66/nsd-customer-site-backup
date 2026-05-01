@@ -4,7 +4,6 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-video-modal',
-  standalone: false,
   templateUrl: './video-modal.component.html',
   styleUrls: ['./video-modal.component.scss'],
 })

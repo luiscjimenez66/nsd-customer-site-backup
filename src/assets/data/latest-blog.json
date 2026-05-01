@@ -1,0 +1,88 @@
+{
+  "latestBlog": [
+    {
+      "id" : 1,
+      "type" : "corporate",
+      "img" : "assets/images/blog/1.jpg",
+      "date" : "15",
+      "month" : "Apr",
+      "city" : "Countertops, Dolomite",
+      "title" : "Design Innovation: Exploring the Advantages of Dolomite Countertops",
+      "desc" : "Dolomite countertops are gaining popularity in modern kitchens and bathrooms, offering a unique blend of beauty, durability, and afford..",
+      "right": false
+    },
+    {
+      "id" : 2,
+      "type" : "corporate",
+      "img" : "assets/images/blog/2.jpg",
+      "date" : "12",
+      "month" : "Apr",
+      "city" : "Cambridge,England",
+      "title" : "Why Granite Countertops Remain a Luxurious Choice for High-End Kitchens.",
+      "desc" : "Granite countertops have long been the hallmark of luxury in kitchen design. Durable, elegant, and timeless, granite offers benefits th.",
+      "right": true
+    },
+    {
+      "id": 3,
+      "type": "corporate",
+      "img": "assets/images/blog/3.jpg",
+      "date": "10",
+      "month": "Apr",
+      "city": "Barcelona,London",
+      "title": "Transform Your Kitchen: Inspiring Ideas with Quartz Countertops",
+      "desc": "Quartz countertops have become a cornerstone of modern kitchen design, offering both beauty and durability. This guide will explore ins.",
+      "right": false
+    },
+    {
+      "id" : 4,
+      "type" : "corporate",
+      "img" : "assets/images/blog/2.jpg",
+      "date" : "26",
+      "month" : "Feb",
+      "city" : "Berlin,Germany",
+      "title" : "Things To Look Out For When Viewing A Property.",
+      "desc" : "An interior designer is someone who plans, researches, construction sites, coordinates,management and manages such enhancement projects.",
+      "right": true
+    },
+    {
+      "id": 5,
+      "type": "enterprise",
+      "img": "assets/images/blog/4.jpg",
+      "date": "January 10, 2023",
+      "title": "Someone who is obsessed with fashion niche very well.",
+      "desc": "how they are connected to residences and land. Residences can be classified in flat or apartment."
+    },
+    {
+      "id": 6,
+      "type": "enterprise",
+      "img": "assets/images/blog/5.jpg",
+      "date": "December 9, 2023",
+      "title": "Residences can be classified by and they are connected.",
+      "desc": "Residences can be classified by and how they are connected to neighbouring residences and land."
+    },
+    {
+      "id": 7,
+      "type": "enterprise",
+      "img": "assets/images/blog/4.jpg",
+      "date": "January 9, 2023",
+      "title": "See why ProCity is one of best friends for exploring city.",
+      "desc": "How they are connected to residences and land. Residences can be classified in flat or apartment."
+    },
+    {
+      "id": 8,
+      "type": "enterprise",
+      "img": "assets/images/blog/4.jpg",
+      "date": "January 9, 2023",
+      "title": "See why ProCity is one of best friends for exploring city.",
+      "desc": "How they are connected to residences and land. Residences can be classified in flat or apartment."
+    },
+    {
+      "id": 9,
+      "type": "enterprise",
+      "img": "assets/images/blog/4.jpg",
+      "date": "January 9, 2023",
+      "title": "See why ProCity is one of best friends for exploring city.",
+      "desc": "How they are connected to residences and land. Residences can be classified in flat or apartment."
+    }
+  ]
+}

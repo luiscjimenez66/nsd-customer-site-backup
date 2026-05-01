@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AppVersion } from '../interface/version.interface';
 
-
 @Injectable({
   providedIn: 'root'
 })

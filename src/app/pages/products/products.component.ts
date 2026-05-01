@@ -3,7 +3,6 @@ import { eCategories } from '../../shared/enum/eCategories.enum';
 
 @Component({
   selector: 'app-products',
-  standalone: false,
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
@@ -14,7 +13,7 @@ export class ProductsComponent implements OnInit {
   title = 'Products';
   child = 'Products';
   bgImage = 'assets/images/inner-backgroundPP.jpg';
-
+  
   listView = false;
   isPageLoad = false;
   sidebarType = 'left';
@@ -23,11 +22,13 @@ export class ProductsComponent implements OnInit {
   get getCategoryOther() { return eCategories.OTHER; }
 
   constructor() {
-
+    
   }
 
   ngOnInit(): void {
-    this.isPageLoad = true;
+    setTimeout(() => {
+      this.isPageLoad = true;
+    }, 0);
   }
 
   sortFilter(value: string) {

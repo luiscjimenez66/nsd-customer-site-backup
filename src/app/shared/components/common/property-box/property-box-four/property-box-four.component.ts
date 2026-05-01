@@ -3,14 +3,13 @@ import { currency, latestForRent } from '../../../../../shared/interface/propert
 
 @Component({
   selector: 'app-property-box-four',
-  standalone: false,
   templateUrl: './property-box-four.component.html',
   styleUrls: ['./property-box-four.component.scss'],
 })
 export class PropertyBoxFourComponent {
 
-  @Input() latestPropertyData?: latestForRent[];
-  @Input() propertyListingDataClassic!: latestForRent;
+  @Input() latestPropertyData: latestForRent[];
+  @Input() propertyListingDataClassic: latestForRent;
   @Input() carousel: boolean = false;
 
   public Options = {

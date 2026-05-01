@@ -1,18 +1,18 @@
-import { Component, Input, OnInit, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Gallery, ImageSize, ThumbnailsPosition, ImageItem, GalleryState } from 'ng-gallery';
 import { Lightbox } from 'ng-gallery/lightbox';
 import { ActivatedRoute } from '@angular/router';
-import { BehaviorSubject, map, Observable, Subscription } from 'rxjs';
+import { map, Subscription } from 'rxjs';
 
 
 // INTERFACES
-import { convertToNumber } from '../../shared/helper/convert';
 import { AdvanceFilter } from '../../shared/interface/filter.interfaces';
 import { RepositoryGallery, RepositoryGalleryForm } from '../../shared/interface/repository-gallery.interface';
 
 // SERVICES
 import { ApplicationService } from '../../shared/services/application.service';
 import { UnsubscriberService } from '../../shared/services/unsubscriber.service';
+import { convertToNumber } from 'src/app/shared/helper/convert';
 
 
 export class CustomImageItem extends ImageItem {
@@ -29,18 +29,16 @@ export class CustomImageItem extends ImageItem {
 
 @Component({
     selector: 'app-gallery',
-    standalone: false,
     templateUrl: './gallery.component.html',
     styleUrl: './gallery.component.scss',
     encapsulation: ViewEncapsulation.None,
 })
 export class GalleryComponent extends UnsubscriberService implements OnInit {
 
-    pageSize = 50;
+    pageSize = 25;
     currentPage = 1;
     totalRowCount = 0;
     infiniteScrollDisabled = true;
-    isLoading = false;
 
     routerLink = '';
     title = 'Gallery';
@@ -50,23 +48,16 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
     bgImage = 'assets/images/inner-background-Product.jpg';
 
     filter: AdvanceFilter;
+    pictures: RepositoryGalleryForm[];
     lightboxItems: CustomImageItem[] = [];
-
-    // All loaded pictures from API
-    private allPicturesSubject = new BehaviorSubject<RepositoryGalleryForm[]>([]);
-
-    // DOM windowing - only show the last N images to keep DOM manageable
-    private maxVisibleItems = 200; // Keep max 200 items in DOM
-    private visiblePicturesSubject = new BehaviorSubject<RepositoryGalleryForm[]>([]);
-    visiblePictures$: Observable<RepositoryGalleryForm[]> = this.visiblePicturesSubject.asObservable();
 
     @Input() type: string = '';
 
     constructor(private _gallery: Gallery,
         private _lightbox: Lightbox,
+        private _cdr: ChangeDetectorRef,
         private _activatedRoute: ActivatedRoute,
-        private _applicationService: ApplicationService,
-        private _cdr: ChangeDetectorRef
+        private _applicationService: ApplicationService
     ) {
         super();
 
@@ -81,9 +72,7 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
         };
 
         this._activatedRoute.queryParams.subscribe((params) => {
-
             let areaIds: number[] = [];
-
             if (params['ar']) {
                 const rawAreas = Array.isArray(params['ar']) ? params['ar'] : [params['ar']];
                 areaIds = rawAreas.map(areaId => convertToNumber(areaId));
@@ -104,38 +93,35 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
     }
 
     ngOnInit(): void {
-        this.isPageLoad = true;
+        setTimeout(() => {
+            this.isPageLoad = true;
+        }, 0);
     }
 
-    private updateVisiblePictures() {
-        const allPictures = this.allPicturesSubject.value;
+    onVisibilityChange(event: { picture: RepositoryGalleryForm, isVisible: boolean }) {
+        const index = this.pictures.findIndex(p => p.globalIndex === event.picture.globalIndex);
+        if (index !== -1) {
 
-        // Keep only the last N items in the DOM for performance
-        const startIndex = Math.max(0, allPictures.length - this.maxVisibleItems);
-        const visiblePictures = allPictures.slice(startIndex);
+            this.pictures[index].isImageVisible = event.isVisible;
 
-        this.visiblePicturesSubject.next(visiblePictures);
+            // Trigger change detection by creating a new array reference
+            this.pictures = [...this.pictures];
+        }
     }
 
     onScroll() {
-        
-        if (this.isLoading || this.infiniteScrollDisabled) {
-            return;
-        }
 
         this.currentPage++;
-        this.isLoading = true;
         this.infiniteScrollDisabled = true;
 
         this.anotherSubscription = this.getGallery().subscribe({
             next: (pictures) => {
-                const currentPictures = this.allPicturesSubject.value;
 
                 const newPictures = pictures.map((picture, i) => ({
                     repositoryGalleryId: picture.repositoryGalleryId,
                     url: picture.url,
                     projectNumber: picture.projectNumber,
-                    globalIndex: currentPictures.length + i,
+                    globalIndex: this.pictures.length + i,
                     isImageVisible: true,
                     area: picture.area,
                     projectAreaProduct: picture.projectAreaProduct,
@@ -148,58 +134,55 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
                     floorColor: picture.floorColor,
                 }));
 
-                this.allPicturesSubject.next([...currentPictures, ...newPictures]);
-                this.updateVisiblePictures();
-                this.isLoading = false;
-            },
-            error: () => {
-                this.isLoading = false;
+                this.pictures.push(...newPictures);
             }
         });
+
     }
 
 
     previousIndex: number = 0;
-    isLoadingMoreInLightbox: boolean = false; // Flag to prevent multiple simultaneous loads
+    maxLightboxItems: number = 50; // Maximum images in lightbox
+    lightboxStartIndex: number = 0; // Tracks the start index of lightboxItems in allPictures
 
-    subscription?: Subscription;
+    subscription: Subscription;
 
     openLightbox(index: number) {
 
         if (this.lightboxItems.length > 0) {
             this.lightboxItems = [];
-            this.subscription?.unsubscribe();
+            this.subscription.unsubscribe();
             this._gallery.ref('lightbox').destroy();
         }
 
-        const pictures = this.allPicturesSubject.value;
-
         // Verifica si los items estan cargados
-        if (!pictures || pictures.length === 0) {
+        if (!this.pictures || this.pictures.length === 0) {
+            console.error('No items available to display in the lightbox');
             return;
         }
 
-        // Load ALL currently loaded pictures into the lightbox
-        this.loadAllPicturesIntoLightbox();
+        // Adjust lightboxItems to center around the clicked index
+        const startIndex = Math.max(0, index - Math.floor(this.maxLightboxItems / 2));
+        this.updateLightboxItems(startIndex);
+
 
         const lightboxRef = this._gallery.ref('lightbox');
 
         // Configura el lightbox
         lightboxRef.setConfig({
             counter: true,
-            imageSize: ImageSize.Cover,
+            imageSize: ImageSize.Contain,
             thumbPosition: ThumbnailsPosition.Bottom,
         });
 
-        // Load items into the lightbox AFTER config
-        lightboxRef.load(this.lightboxItems);
 
-        // Open lightbox at the clicked index
-        this.previousIndex = index;
+        // Open lightbox at the relative index within lightboxItems
+        const relativeIndex = index - this.lightboxStartIndex;
+        this.previousIndex = relativeIndex;
 
-        this._lightbox.open(index);
+        this._lightbox.open(relativeIndex);
 
-        if (index == 0) {
+        if (relativeIndex == 0) {
             setTimeout(() => {
                 this.injectDescription(0);
             }, 0);
@@ -216,36 +199,51 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
     }
 
     handleLightboxNavigation(galleryState: GalleryState): void {
-        const currIndex = <number>galleryState.currIndex;
-        const pictures = this.allPicturesSubject.value;
-        const edgeThreshold = 10; // Trigger when within 10 items of end
 
-        // Defer state changes to next tick to avoid ExpressionChangedAfterItHasBeenCheckedError
-        setTimeout(() => {
-            // Update previousIndex
-            this.previousIndex = currIndex;
+        const currIndex = <number>galleryState.currIndex; // Index within lightboxItems
+        const globalIndex = this.lightboxStartIndex + currIndex; // Corresponding index in allPictures
 
-            // Check if user is approaching the end of currently loaded pictures
-            const isNearEnd = currIndex >= pictures.length - edgeThreshold;
-            const moreAvailable = this.totalRowCount > pictures.length;
-            const notCurrentlyLoading = !this.isLoading && !this.isLoadingMoreInLightbox;
+        const direction = currIndex - this.previousIndex;
 
-            if (isNearEnd && moreAvailable && notCurrentlyLoading) {
-                // Set flag to prevent multiple simultaneous loads
-                this.isLoadingMoreInLightbox = true;
+        this.previousIndex = currIndex;
 
-                // Fetch more pictures from backend
-                this.loadMorePicturesForLightbox();
-            }
-        }, 0);
+        // Navigate forward: approaching the end of lightboxItems
+        if (direction > 0 && currIndex >= this.lightboxItems.length - 5 && globalIndex < this.pictures.length - 1) {
+
+            const newStartPoint = Math.min(this.pictures.length, globalIndex + 10);
+
+            this.updateLightboxItems(newStartPoint, direction);
+
+        } else if (direction < 0 && currIndex < 5 && this.lightboxStartIndex > 0 && globalIndex > 0) { // Navigate backward: approaching the start of lightboxItems
+
+            const newStartPoint = Math.max(0, globalIndex - 20);
+
+            this.updateLightboxItems(newStartPoint, direction);
+
+            setTimeout(() => {
+                this._gallery.ref('lightbox').set(currIndex + globalIndex - newStartPoint - 4);
+            }, 0);
+        }
+
+        // Fetch more images if nearing the end of allPictures
+        if (this.totalRowCount > this.pictures.length && globalIndex >= this.pictures.length - 10) {
+            this.onScroll();
+        }
+
     }
 
-    private loadAllPicturesIntoLightbox() {
-        const pictures = this.allPicturesSubject.value;
+    private updateLightboxItems(startIndex: number, direction: number = 0) {
+
+        this.lightboxStartIndex = Math.max(0, startIndex);
+        const endIndex = Math.min(this.pictures.length, this.lightboxStartIndex + this.maxLightboxItems);
+
         const externalThis = this;
 
-        // Load ALL currently loaded pictures into the lightbox
-        this.lightboxItems = pictures.map(function (picture) {
+        if (direction == 0 && (endIndex - this.lightboxStartIndex) < this.maxLightboxItems && endIndex > this.maxLightboxItems) {
+            this.lightboxStartIndex = endIndex - this.maxLightboxItems;
+        }
+
+        const newLightboxItems = this.pictures.slice(this.lightboxStartIndex, endIndex).map(function (picture) {
 
             const { title, description } = externalThis.setupPictureText(picture);
 
@@ -260,71 +258,33 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
 
             return newPicture;
         });
-    }
 
-    private loadMorePicturesForLightbox() {
-        // Fetch next page of pictures
-        this.currentPage++;
-        this.isLoading = true;
 
-        this.anotherSubscription = this.getGallery().subscribe({
-            next: (newPictures) => {
-                const currentPictures = this.allPicturesSubject.value;
+        // Update ng-gallery lightbox
+        const lightboxRef = this._gallery.ref('lightbox');
 
-                // Map new pictures with proper globalIndex
-                const mappedPictures = newPictures.map((picture, i) => ({
-                    repositoryGalleryId: picture.repositoryGalleryId,
-                    url: picture.url,
-                    projectNumber: picture.projectNumber,
-                    globalIndex: currentPictures.length + i,
-                    isImageVisible: true,
-                    area: picture.area,
-                    projectAreaProduct: picture.projectAreaProduct,
-                    product: picture.product,
-                    projectAreaEdge: picture.projectAreaEdge,
-                    edge: picture.edge,
-                    projectAreaBacksplash: picture.projectAreaBacksplash,
-                    backsplash: picture.backsplash,
-                    cabinetColor: picture.cabinetColor,
-                    floorColor: picture.floorColor,
-                }));
+        if (direction == 0) {
 
-                // Add to allPictures
-                this.allPicturesSubject.next([...currentPictures, ...mappedPictures]);
-                this.updateVisiblePictures();
+            this.lightboxItems = newLightboxItems;
+            lightboxRef.load(this.lightboxItems);
 
-                // Convert to lightbox items and append to existing lightbox
-                const externalThis = this;
-                const newLightboxItems = mappedPictures.map(function (picture) {
-                    const { title, description } = externalThis.setupPictureText(picture);
+        } else if (direction > 0) {
 
-                    return new CustomImageItem({
-                        repositoryGalleryId: picture.repositoryGalleryId,
-                        globalIndex: picture.globalIndex,
-                        src: picture.url,
-                        thumb: picture.url,
-                        title,
-                        description,
-                    });
-                });
+            newLightboxItems.forEach((newItem) => {
+                if (this.lightboxItems.findIndex(x => x.customData.globalIndex == newItem.customData.globalIndex) < 0) {
+                    this.lightboxItems.push(newItem);
+                }
+            });
 
-                // Append new items to lightbox
-                this.lightboxItems = [...this.lightboxItems, ...newLightboxItems];
+        } else {
 
-                // Update the gallery ref with all items
-                const lightboxRef = this._gallery.ref('lightbox');
-                lightboxRef.load(this.lightboxItems);
+            newLightboxItems.reverse().forEach((newItem) => {
+                if (this.lightboxItems.findIndex(x => x.customData.globalIndex == newItem.customData.globalIndex) < 0) {
+                    this.lightboxItems.unshift(newItem);
+                }
+            });
 
-                this.isLoading = false;
-                this.isLoadingMoreInLightbox = false;
-
-                this._cdr.detectChanges();
-            },
-            error: (err) => {
-                this.isLoading = false;
-                this.isLoadingMoreInLightbox = false;
-            }
-        });
+        }
     }
 
     private setupPictureText(picture: RepositoryGallery): { title: string, description: string } {
@@ -515,26 +475,16 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
         this.loadGallery();
     }
 
-    trackByRowIndex(index: number): number {
-        return index;
-    }
-
-    trackByPictureId(index: number, picture: RepositoryGalleryForm): string {
-        return picture.repositoryGalleryId;
-    }
-
     private loadGallery() {
 
         this.currentPage = 1;
-        this.allPicturesSubject.next([]);
-        this.visiblePicturesSubject.next([]);
+        this.pictures = [];
         this.infiniteScrollDisabled = true;
-        this.isLoading = true;
 
         this.anotherSubscription = this.getGallery().subscribe({
             next: (pictures) => {
 
-                const mappedPictures = pictures.map((picture, i) => ({
+                this.pictures = pictures.map((picture, i) => ({
                     repositoryGalleryId: picture.repositoryGalleryId,
                     url: picture.url,
                     projectNumber: picture.projectNumber,
@@ -551,14 +501,8 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
                     floorColor: picture.floorColor,
                 }));
 
-                this.allPicturesSubject.next(mappedPictures);
-                this.updateVisiblePictures();
-                this.isLoading = false;
-
             },
-            error: (err) => {
-                this.isLoading = false;
-            },
+            error: (err) => console.error('Error loading gallery:', err),
         });
 
     }
@@ -584,10 +528,7 @@ export class GalleryComponent extends UnsubscriberService implements OnInit {
                 this.pageSize = data.pageSize;
                 this.totalRowCount = data.totalRowCount;
 
-                const currentLength = this.allPicturesSubject.value.length;
-                const newLength = currentLength + data.results.length;
-
-                if (this.totalRowCount > newLength) {
+                if (this.totalRowCount > (this.pictures.length + data.results.length)) {
                     this.infiniteScrollDisabled = false;
                 }
 

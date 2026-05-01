@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, PLATFORM_ID, inject } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { agencyData, agentsData, agentsDetails, bannerData, blogDetailsData, brandData, currency, faqData, featuredPropertyData, happyClientsData, homeSectionData, latestBlogData, latestForRent, latestForRentData, latestForSale, latestForSaleData, newOfferData, peopleSayData, pricingPlanData, privacyData, propertyCityData, propertyOfDayData, providedServicesData, sliderData, termsData } from '../interface/property';
 
@@ -9,30 +8,12 @@ import { agencyData, agentsData, agentsDetails, bannerData, blogDetailsData, bra
 })
 
 export class PropertyService {
-  private platformId = inject(PLATFORM_ID);
-  private _currency?: currency;
 
-  // Get Currency - only access localStorage in browser
-  public get Currency(): currency {
-    if (!this._currency) {
-      if (isPlatformBrowser(this.platformId)) {
-        const currencyItem = localStorage.getItem('currency');
-        if (currencyItem) {
-          try {
-            this._currency = JSON.parse(currencyItem);
-          } catch (e) {
-            this._currency = { name: 'Dollar', currency: 'USD', symbol: '$', price: 1 };
-          }
-        } else {
-          this._currency = { name: 'Dollar', currency: 'USD', symbol: '$', price: 1 };
-        }
-      } else {
-        // Default currency for SSR
-        this._currency = { name: 'Dollar', currency: 'USD', symbol: '$', price: 1 };
-      }
-    }
-    return this._currency!;
-  }
+  // Get Currency
+  public currencyItem :any = localStorage.getItem('currency');
+  public currency : currency = JSON.parse(this.currencyItem)
+
+  public Currency = this.currency || { name: 'Dollar', currency: 'USD',symbol: "$", price: 1 }
 
   constructor(private http: HttpClient) {}
 
@@ -156,38 +137,30 @@ export class PropertyService {
   }
 
   // Filter Property
-  public filterData?: latestForRent;
-
+  public filterData: latestForRent;
   public filterPropertyData(filter: any): Observable<any>{
     return this.latestForRentData().pipe(map((property) =>
       property.latestForRent.filter((item:latestForRent) => {
-
-        if (!filter.length) {
-          if(item.params) {
+        if (!filter.length){
+          if(item.params){
             return true;
           }
         }
-
         this.filterData = filter.find((prev: string) => {
-          
             if (item.params) {
               if (item.params.includes(prev)) {
                 return prev;
               }
             }
-
-            return false;
-        });
-
+          });
         return this.filterData;
-
       })
-    ));
-  }
+    ))
+}
 
   // For Get Images By ID
-  public imageData?: latestForSale[];
-  public propertyDetail?: latestForRent[]
+  public imageData: latestForSale[];
+  public propertyDetail: latestForRent[]
   public getImage(id: any): Observable<any>{
     if(id && id.includes('b')){
       return this.propertyData().pipe(map((property) =>
@@ -205,7 +178,7 @@ export class PropertyService {
   }
 
   // Get Property Details
-  public propertyDetails?: latestForRent[];
+  public propertyDetails: latestForRent[];
   public getPropertyDetail(id:number): Observable<latestForRent[]>{
       return this.latestForRentData().pipe(map((property) =>
       this.propertyDetails = property.latestForRent.filter((data) => {

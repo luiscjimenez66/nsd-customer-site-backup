@@ -3,12 +3,10 @@ import { ContactDetailData } from '../../../../shared/interface/contact-detail-d
 
 @Component({
   selector: 'app-contact-details',
-  standalone: false,
   templateUrl: './contact-details.component.html',
   styleUrls: ['./contact-details.component.scss'],
 })
 export class ContactDetailsComponent {
-
-  @Input() contactDetailsData!: ContactDetailData;
-  @Input() divClass: string = '';
+  @Input() contactDetailsData: ContactDetailData;
+  @Input() divClass: string;
 }

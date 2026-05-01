@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { tap, shareReplay } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 // INTERFACES
@@ -24,94 +23,20 @@ import { CompanyInfo, ExternalConfigurationWebsite } from '../interface/company-
 import { MaterialLevel } from '../interface/material-level.interface';
 import { Remnant } from '../interface/remnant.interface';
 
-interface CacheEntry<T> {
-    data: T;
-    timestamp: number;
-}
-
 @Injectable({
     providedIn: 'root'
 })
 export class ApplicationService {
 
     isConfigurationLoaded = false;
-
-    companyInfo?: CompanyInfo;
-
-    // Cache configuration by hostname with 10 minute TTL
-    private configCache = new Map<string, CacheEntry<ExternalConfigurationWebsite>>();
-    private readonly CACHE_TTL = 10 * 60 * 1000; // 10 minutes in milliseconds
-
-    // Store in-flight requests to prevent duplicate API calls
-    private inFlightRequests = new Map<string, Observable<ExternalConfigurationWebsite>>();
+    companyInfo: CompanyInfo;
 
     private get urlExternalClients() { return `${environment.apiUrl}/externalClients` }
 
     constructor(private _http: HttpClient) { }
 
     getInitialConfiguration(params: any) : Observable<ExternalConfigurationWebsite> {
-        const cacheKey = params.companyDomain || 'default';
-
-        // Check if we have a valid cached entry
-        const cachedEntry = this.configCache.get(cacheKey);
-        if (cachedEntry) {
-            const age = Date.now() - cachedEntry.timestamp;
-            if (age < this.CACHE_TTL) {
-                // Cache is still valid, return cached data
-                return of(cachedEntry.data);
-            } else {
-                // Cache expired, remove it
-                this.configCache.delete(cacheKey);
-            }
-        }
-
-        // Check if there's already an in-flight request for this domain
-        const inFlight = this.inFlightRequests.get(cacheKey);
-        if (inFlight) {
-            return inFlight;
-        }
-
-        // Make the HTTP request
-        const request$ = this._http.get<ExternalConfigurationWebsite>(`${this.urlExternalClients}/getInitialConfiguration`, { params })
-        .pipe(
-            tap(config => {
-                // Cache the result
-                this.configCache.set(cacheKey, {
-                    data: config,
-                    timestamp: Date.now()
-                });
-                // Remove from in-flight requests
-                this.inFlightRequests.delete(cacheKey);
-            }),
-            shareReplay(1) // Share the result with multiple subscribers
-        );
-
-        // Store the in-flight request
-        this.inFlightRequests.set(cacheKey, request$);
-
-        return request$;
-    }
-
-    /**
-     * Clear configuration cache for a specific domain or all domains
-     */
-    clearConfigCache(companyDomain?: string): void {
-        if (companyDomain) {
-            this.configCache.delete(companyDomain);
-        } else {
-            this.configCache.clear();
-        }
-    }
-
-    /**
-     * Check if configuration is cached and valid
-     */
-    isConfigCached(companyDomain: string): boolean {
-        const cachedEntry = this.configCache.get(companyDomain);
-        if (!cachedEntry) return false;
-
-        const age = Date.now() - cachedEntry.timestamp;
-        return age < this.CACHE_TTL;
+        return this._http.get<ExternalConfigurationWebsite>(`${this.urlExternalClients}/getInitialConfiguration`, { params });
     }
 
     getBanners() : Observable<ExternalWebsitePicture[]> {

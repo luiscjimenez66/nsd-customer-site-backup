@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component } from '@angular/core';
 
 // INTERFACES
 import { ShiftDay } from '../../interface/shift.interface';
@@ -8,42 +8,21 @@ import { ApplicationService } from '../../services/application.service';
 
 @Component({
   selector: 'app-footer',
-  standalone: false,
   templateUrl: './footer.component.html',
   styleUrls: ['./footer.component.scss'],
 })
-export class FooterComponent implements AfterViewInit {
+export class FooterComponent {
 
-  // Initialize all properties with stable default values
   shiftDays: ShiftDay[] = [];
-  shiftBlocks: any[] = [];
-  shouldShowBusinessHours: boolean = false;
-  timezoneId: string = '';
+  shiftBlocks: any[];
 
-  constructor(
-    private _applicationService: ApplicationService,
-    private _cdr: ChangeDetectorRef
-  ) {}
-
-  ngAfterViewInit(): void {
-    // Initialize data after view is initialized to prevent ExpressionChangedAfterItHasBeenCheckedError
-    // Use setTimeout to defer to next change detection cycle
-    setTimeout(() => {
-      this.initializeData();
-      this._cdr.detectChanges();
-    }, 0);
+  constructor(private _applicationService: ApplicationService,
+  ) {
+    this.shiftDays = this._applicationService.companyInfo.mainBranchOffice?.shiftDays ?? [];
+    this.shiftBlocks = this.getShiftDayBlocks(this.shiftDays)
   }
 
-  private initializeData(): void {
-    const companyInfo = this._applicationService.companyInfo;
-
-    if (companyInfo?.mainBranchOffice) {
-      this.shiftDays = companyInfo.mainBranchOffice.shiftDays ?? [];
-      this.shiftBlocks = this.getShiftDayBlocks(this.shiftDays);
-      this.shouldShowBusinessHours = this.shiftBlocks.length > 0;
-      this.timezoneId = companyInfo.mainBranchOffice.timezoneId || '';
-    }
-  }
+  get timezoneId() { return <string>this._applicationService.companyInfo.mainBranchOffice?.timezoneId;  }
 
   getShiftDayBlocks(shiftDays: ShiftDay[]): {
     startTime: Date;
@@ -51,9 +30,7 @@ export class FooterComponent implements AfterViewInit {
     dayRange: { min: number; max: number };
     days: number[];
   }[] {
-
     if (shiftDays && shiftDays.length > 0) {
-      
       const blocksMap = new Map<string, { startTime: Date; endTime: Date; days: number[] }>();
 
       shiftDays.forEach(day => {

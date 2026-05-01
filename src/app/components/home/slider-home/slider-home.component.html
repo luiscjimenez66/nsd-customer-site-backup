@@ -4,14 +4,14 @@
             <div class="col-lg-12 p-0">
                 <div class="sync-slider">
                     <div class="home-slider-4 arrow-image">
-                        <owl-carousel-o class="carousel" *ngIf="homeSectionSliderData && homeSectionSliderData.length > 0" [options]="options">
+                        <owl-carousel-o *ngIf="homeSectionSliderData" class="carousel" [options]="Options">
                             <ng-template carouselSlide *ngFor="let item of homeSectionSliderData">
                                 <div class="slide">
                                     <div>
                                         <div class="slider-image bg-size" [style.background-image]="'url('+item.img +')'">
-                                            <img [src]="item.img" alt="property-image" class="img-fluid bg-img" style="display: none;" loading="eager"> <!-- Add loading="eager" -->
+                                            <img [src]="item.img" alt="property-image" class="img-fluid bg-img" style="display: none;">
                                             <div class="container">
-                                                <button type="button" class="btn btn-lg btn-gradient btn-pill color-2 position-button" (click)="navigateToContactUs()">BOOK AN APPOINTMENT</button>
+                                                <button type="button" class="btn btn-lg btn-gradient btn-pill color-2 position-button" [routerLink]="['/contact-us']">BOOK AN APPOINTMENT</button>
                                             </div>
                                         </div>
                                     </div>

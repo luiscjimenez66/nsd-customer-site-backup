@@ -22,10 +22,10 @@
                 <div class="tab-content" id="top-tabContent">
                     <div class="tab-pane fade show active">
                         <div class="row list-property column-space no-slider-property">
-                            @for(data of lookingForData; track data) {
-                                <div class="col-xl-4 col-lg-6">
-                                    <app-property-box [propertyListingDataClassic]="data" [type]="'standard'" [carousel]="false"></app-property-box>
-                                </div>
+                            @for(data of lookingForData; track data){
+                            <div class="col-xl-4 col-lg-6">
+                                <app-property-box [propertyListingDataClassic]="data" [type]="'standard'" [carousel]="false"></app-property-box>
+                            </div>
                             }
                         </div>
                     </div>

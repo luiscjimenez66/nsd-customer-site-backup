@@ -1,6 +1,6 @@
 <!-- Thumbnail Video -->
-@if(thumbnail_video == true) {
-  @if(latestForRentData) {
+@if(thumbnail_video == true){
+  @if(latestForRentData){
     <div class="slider-for slick-video">
       <owl-carousel-o [options]="Options" #owlCar>
         @for(image of latestForRentData.img; track image; let i = $index){
@@ -22,7 +22,7 @@
       <owl-carousel-o [options]="thumbnailCarouselOptions">
         @for(image of latestForRentData.img; track image; let i = $index){
           <ng-template carouselSlide [id]="image.url+i" [width]="80" >
-            <a (click)="onThumbnailClick(image.url, image.url + i)">
+            <a (click)="owlCar.to(image.url); changeImage(image.url+i)">
               @if(image.fileType == 'video'){
                 <video class="bgvideo" playsinline="" autoplay="" muted="" loop="">
                   <source [src]="image.url" type="video/mp4">
@@ -59,7 +59,7 @@
         @for(image of latestForRentData.img; track image; let i = $index){
           @if(image.fileType === 'image'){
             <ng-template carouselSlide [id]="image.url+i" [width]="80">
-              <a (click)="onThumbnailClick(image.url, image.url + i)">
+              <a (click)="owlCar.to(image.url); changeImage(image.url+i)">
                 <div>
                   <img [src]="image.url" class="img-fluid" alt="property-image">
                 </div>

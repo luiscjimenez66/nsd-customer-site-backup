@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-copy-right-two',
-  standalone: false,
   templateUrl: './copy-right-two.component.html',
   styleUrls: ['./copy-right-two.component.scss']
 })

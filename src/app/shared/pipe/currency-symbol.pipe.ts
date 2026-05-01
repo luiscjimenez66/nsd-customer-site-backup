@@ -3,13 +3,12 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { currency } from '../interface/property';
 
 @Pipe({
-  name: 'currencySymbol',
-  standalone: false
+  name: 'currencySymbol'
 })
 export class CurrencySymbolPipe implements PipeTransform {
 
-  public currency?: number;
-  public formateCurrency?: string;
+  public currency: number;
+  public formateCurrency: string;
 
   transform(value:number, currencyValue: currency) {
     if(currencyValue.currency === 'USD'){
@@ -30,10 +29,6 @@ export class CurrencySymbolPipe implements PipeTransform {
     else if(currencyValue.currency === 'GBP'){
       this.currency = value * currencyValue.price;
       this.formateCurrency = formatCurrency(this.currency,'en-GB', '£', 'GBP', '1.2-2')
-      return ` ${this.formateCurrency}`;
-    } else {
-      this.currency = value * currencyValue.price;
-      this.formateCurrency = formatCurrency(this.currency,'en_US', '$', 'USD', '1.2-2')
       return ` ${this.formateCurrency}`;
     }
   }

@@ -1,0 +1,20 @@
+<div class="footer-links" [ngClass]="{ 'active' : isSubscribe }" (click)="openSubscribe()">
+    <h5 class="footer-title">subscribe
+        <span class="according-menu"><i class="fas fa-chevron-down"></i></span>
+    </h5>
+    <div class="footer-content" [ngClass]="{ 'd-block' : isSubscribe , 'd-none d-md-block' : !isSubscribe}">
+        <p class="mb-0" [innerHTML]="'Make your home or business\'s bathroom or kitchen an enjoyable, balanced and beautiful place that you\'ll never forget and of which you\'ll feel satisfied and comfortable.'"></p>
+
+
+        <form>
+            <div class="input-group">
+                <input type="email" class="form-control" placeholder="Email Address" required>
+                <span class="input-group-apend">
+                    <button type="submit" class="input-group-text" id="basic-addon2">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </span>
+            </div>
+        </form>
+    </div>
+</div>

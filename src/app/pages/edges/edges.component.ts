@@ -3,7 +3,6 @@ import { eCategories } from '../../shared/enum/eCategories.enum';
 
 @Component({
   selector: 'app-edges',
-  standalone: false,
   templateUrl: './edges.component.html',
   styleUrl: './edges.component.scss'
 })
@@ -22,8 +21,14 @@ export class EdgesComponent implements OnInit {
 
     get getCategoryEdges() { return eCategories.EDGE; }
 
+    constructor() {
+
+    }
+
     ngOnInit(): void {
-        this.isPageLoad = true;
+        setTimeout(() => {
+            this.isPageLoad = true;
+        }, 0);
     }
 
     sortFilter(value: string) {
