@@ -8,7 +8,7 @@ export const environment = {
     apiUrl: 'http://localhost:35989/api',
     backendUrl: 'http://localhost:35989',
     googleReCapchaKey: '6Lf69lMqAAAAAPX_WuuWZEmL4_aDXXDuLWgZKXhB',
-    apiKeyMapbox: ''
+    apiKeyMapbox: 'pk.eyJ1IjoiZWFndWlsYXJkZXYiLCJhIjoiY2t6ZmFzeWJrMm90bzJvcHFwbWY5Z2UwZiJ9.3BZmRQa0XuoAlMH1dQAvGg'
   };
   
   /*
